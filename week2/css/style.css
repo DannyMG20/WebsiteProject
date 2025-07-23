@@ -9,10 +9,10 @@ body {
 }
 
 .logo-background {
-    background-image: url('../images/logo.jpeg');
+    background-image: url('../images/logoPNG.png');
     background-repeat: no-repeat;
-    background-position: left;
-    background-size: 100px;
+    background-position: 1% 50%;
+    background-size: auto 75%;
     background-color: #fff;
 }
 
@@ -69,4 +69,9 @@ main {
     margin: 10px;
     padding: 20px;
     box-sizing: border-box;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
 }
