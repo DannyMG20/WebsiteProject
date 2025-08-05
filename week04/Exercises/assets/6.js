@@ -7,3 +7,5 @@ continents[4] = "North America";
 continents[5] = "Oceania";
 continents[6] = "South America";
 console.log(continents);
+
+document.getElementById("msg").innerHTML = continents;
