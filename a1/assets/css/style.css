@@ -1,0 +1,11 @@
+header {
+    background-color: #cd4f07;
+}
+
+.logo-background {
+    background-image: url('../../images/SkillSwap_logo.png');
+    background-repeat: no-repeat;
+    background-position: 1% 50%;
+    background-size: auto 75%;
+    background-color: #fff;
+}

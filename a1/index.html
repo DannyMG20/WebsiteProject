@@ -15,14 +15,36 @@
 </head>
 
 <body>
-    <header>
-        <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="skills.html">All Skills</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="add.html">Add Skill</a></li>
-        </ul>
+    <header class="header-expand-sm">
+        <nav class="navbar navbar-expand-sm">
+        <div class="container-fluid">
+            <ul class="nav me-auto">
+                <li class="nav-item">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="images/SkillSwap_logo.png" alt="SkillSwap Logo" style="width: 5%;" class="logo">
+                    </a>
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="skills.html">All Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="gallery.html">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="add.html">Add Skill</a>
+                </li>
+            </ul>
+            <form class="d-flex">
+                <div class="input-group">
+                    <button class="btn btn-outline-secondary d-flex align-items-center justify-content-center" type="submit">
+                        <span class="material-icons">search</span>
+                    </button>
+                    <input class="form-control me-2" type="text" placeholder="Search">
+                </div>
+            </form>
+        </div>
     </nav>
     </header>
     <main class="section-container">
