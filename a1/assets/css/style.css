@@ -10,8 +10,13 @@ header {
     background-color: #fff;
 }
 
+.input-group .material-icons {
+    color: #333333;
+}
 
-
+.input-group .form-control::placeholder {
+    color: #333333;
+}
 
 
 
