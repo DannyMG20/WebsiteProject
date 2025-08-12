@@ -12,10 +12,24 @@ header {
 
 .input-group .material-icons {
     color: #333333;
+    opacity: 0.7;
 }
 
 .input-group .form-control::placeholder {
     color: #333333;
+    opacity: 0.7;
+}
+
+body {
+    color: #6b5b95;
+    font-family: "Ysabeau SC", sans-serif;
+    font-weight: bold;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #cd4f07;
+    font-family: "libreBaskerville", serif;
+    font-weight: bold;
 }
 
 
