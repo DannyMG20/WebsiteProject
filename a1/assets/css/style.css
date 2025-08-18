@@ -2,6 +2,18 @@ header {
     background-color: #cd4f07;
 }
 
+body {
+    color: #6b5b95;
+    font-family: "Ysabeau SC", sans-serif;
+    font-weight: bold;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #cd4f07;
+    font-family: "libreBaskerville", serif;
+    font-weight: bold;
+}
+
 .logo-background {
     background-image: url('../../images/SkillSwap_logo.png');
     background-repeat: no-repeat;
@@ -20,18 +32,33 @@ header {
     opacity: 0.7;
 }
 
-body {
-    color: #6b5b95;
-    font-family: "Ysabeau SC", sans-serif;
+/* Carousel styles */
+.carousel-caption {
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.carousel-caption p {
+    background-color: rgba(51, 51, 51, 0.5);
+    color: #fff5f8;
+    padding: 8px 16px;
+    border-radius: 8px;
     font-weight: bold;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    color: #cd4f07;
-    font-family: "libreBaskerville", serif;
-    font-weight: bold;
+#skills-carousel {
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
+#skills-carousel .carousel-inner img {
+    width: 100%;
+    height: 400px;
+    display: block;
+    object-fit: cover;
+}
 
 
 
