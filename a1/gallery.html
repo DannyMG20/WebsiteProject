@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skill Gallery</title>
+    <title>Home</title>
     <meta name="author" content="Danial Gibson">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <!-- Latest compiled and minified CSS -->
@@ -23,17 +23,17 @@
         <nav class="navbar navbar-expand-sm justify-content-left">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">
-                <img src="images/SkillSwap_logo.png" alt="SkillSwap Logo" style="width: 40px" class="logo">
+                <img src="assets/images/SkillSwap_logo.png" alt="SkillSwap Logo" id="logo" class="logo">
             </a>
             <ul class="nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="index.html">Home</a>
+                    <a class="nav-link active text-white" href="index.html">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white" href="skills.html">All Skills</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link active text-white" href="gallery.html">Gallery</a>
+                    <a class="nav-link text-white" href="gallery.html">Gallery</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white" href="add.html">Add Skill</a>
@@ -50,14 +50,22 @@
         </div>
     </nav>
     </header>
-    <main class="section-container">
-        <h1>Skill Gallery</h1>
-        <section>
-            <!-- Add grid of images with modal bs5 -->
-        </section>
+    <main class="container-fluid d-flex flex-column">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-10">
+            <h1>Skill Gallery</h1>
+                <section>
+                    <!-- Add grid of images with modal bs5 -->
+                </section>
     </main>
     <footer>
-        &copy;2025 SkillSwap. All rights reserved.
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-10 text-end">
+                    &copy;2025 SkillSwap. All rights reserved.
+                </div>
+            </div>
+        </div>
     </footer>
 </body>
 </html>
