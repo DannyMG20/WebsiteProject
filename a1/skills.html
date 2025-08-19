@@ -14,53 +14,118 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Ysabeau+SC:wght@1..1000&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Ysabeau+SC:wght@1..1000&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
 <body>
     <header class="header-expand-sm">
         <nav class="navbar navbar-expand-sm justify-content-left">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">
-                <img src="assets/images/SkillSwap_logo.png" alt="SkillSwap Logo" id="logo" class="logo">
-            </a>
-            <ul class="nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="index.html">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active text-white" href="skills.html">All Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="gallery.html">Gallery</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="add.html">Add Skill</a>
-                </li>
-            </ul>
-            <form class="d-flex">
-                <div class="input-group">
-                    <button class="btn btn-light d-flex align-items-center justify-content-center" type="submit">
-                        <span class="material-icons">search</span>
-                    </button>
-                    <input class="form-control me-2" type="text" placeholder="Search skills...">
-                </div>
-            </form>
-        </div>
-    </nav>
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/images/SkillSwap_logo.png" alt="SkillSwap Logo" id="logo" class="logo">
+                </a>
+                <ul class="nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active text-white" href="skills.html">All Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="add.html">Add Skill</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <div class="input-group">
+                        <button class="btn btn-light d-flex align-items-center justify-content-center" type="submit">
+                            <span class="material-icons">search</span>
+                        </button>
+                        <input class="form-control me-2" type="text" placeholder="Search skills...">
+                    </div>
+                </form>
+            </div>
+        </nav>
     </header>
     <main class="container-fluid d-flex flex-column">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
-            <h1>All Skills</h1>
-            <!-- 2-column layout. Left - banner image, Right - table -->
-                <section>
-                    <!-- Add banner image here -->
-                </section>
-                <section>
-                    <!-- Add table of skills here -->
-                </section>
+                <h1>All Skills</h1>
+                <!-- 2-column layout. Left - banner image, Right - table -->
+                <div class="row align-items-start g-4">
+                    <div class="col-12 col-md-3">
+                        <img src="assets/images/skills_banner.png" alt="Skills Banner" class="img-fluid">
+                    </div>
+                    <div class="col-12 col-md-9">
+                        <table class="table table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Level</th>
+                                    <th scope="col">Rate ($/hr)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Beginner Guitar Lessons</td>
+                                    <td>Music</td>
+                                    <td>Beginner</td>
+                                    <td>30.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Intermediate Fingerstyle</td>
+                                    <td>Music</td>
+                                    <td>Intermediate</td>
+                                    <td>45.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Artisan Bread Baking</td>
+                                    <td>Cooking</td>
+                                    <td>Beginner</td>
+                                    <td>25.00</td>
+                                </tr>
+                                <tr>
+                                    <td>French Pastry Making</td>
+                                    <td>Cooking</td>
+                                    <td>Expert</td>
+                                    <td>50.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Watercolor Basics</td>
+                                    <td>Art</td>
+                                    <td>Beginner</td>
+                                    <td>20.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Digitaal Illustration withh Procreate</td>
+                                    <td>Art</td>
+                                    <td>Intermediate</td>
+                                    <td>40.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Morning Vinyasa Flow</td>
+                                    <td>Wellness</td>
+                                    <td>Intermediate</td>
+                                    <td>35.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Intro to PHP &amp; MySQL</td>
+                                    <td>Programming</td>
+                                    <td>Expert</td>
+                                    <td>55.00</td>
+                                </tr>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
     </main>
     <footer>
         <div class="container-fluid">
@@ -72,4 +137,5 @@
         </div>
     </footer>
 </body>
+
 </html>
