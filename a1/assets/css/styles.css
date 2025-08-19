@@ -109,6 +109,17 @@ h1, h2, h3, h4, h5, h6 {
     padding: 10px 20px;
 }
 
+/* Table styles */
+table.table td,
+table.table th {
+    color: #000000;
+}
+
+/* ensures only text in the first column under title is purple */
+table.table td:first-child {
+    color:#6b5b95;
+}
+
 
 /* Footer styles */
 footer {
