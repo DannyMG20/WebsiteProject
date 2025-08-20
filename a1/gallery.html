@@ -17,7 +17,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Ysabeau+SC:wght@1..1000&display=swap"
         rel="stylesheet">
-    <script defer src="assets/js/scripts.js"></script>
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
@@ -53,23 +52,20 @@
             </div>
         </nav>
     </header>
-    <main class="container-fluid d-flex flex-column">
+    <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
                 <h1>Skill Gallery</h1>
-                <div id="galleryGrid" class="row g-4"></div>
-                <!-- Reusable modal (sibling, not inside the grid) -->
-                <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel"
-                    aria-hidden="true">
-                    <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div id="galleryGrid" class="row g-4 mb-5"></div>
+                <!-- Modal for image preview -->
+                <div class="modal fade" id="imageModal" tabindex="-1" aria-label="Image preview" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="imageModalLabel">Skill Image</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="close"></button>
+                            <div class="modal-body p-3">
+                                <img id="modalImage" class="img-fluid d-block mx-auto" alt="Selected Skill">
                             </div>
-                            <div class="modal-body p-0">
-                                <img id="modalImage" class="img-fluid w-100" alt="Selected Skill">
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
                             </div>
                         </div>
                     </div>
@@ -77,6 +73,7 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/scripts.js"></script>
     <footer>
         <div class="container-fluid">
             <div class="row justify-content-center">

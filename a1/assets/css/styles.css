@@ -120,6 +120,15 @@ table.table td:first-child {
     color:#6b5b95;
 }
 
+/* gallery styles */
+.tile-caption {
+  color: #6b5b95;
+  font-family: "Ysabeau SC", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
 
 /* Footer styles */
 footer {
