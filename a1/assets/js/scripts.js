@@ -42,3 +42,5 @@ document.addEventListener('DOMContentLoaded', () => {
     modalImage.alt = link.getAttribute('data-alt') || 'Selected Skill';
   });
 });
+
+//Add skill script to validate image file extension

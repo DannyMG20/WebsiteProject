@@ -101,7 +101,7 @@ h1, h2, h3, h4, h5, h6 {
     color: #6b5b95;
 }
 
-.skills .btn-skill {
+.btn {
     background-color: #cd4f07;
     color: #fff5f8;
     font-weight: bold;
@@ -127,6 +127,11 @@ table.table td:first-child {
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
+}
+
+/* form styles */
+.form-control::placeholder {
+    opacity: 0.7;
 }
 
 
