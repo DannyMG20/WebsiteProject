@@ -1,3 +1,4 @@
+// Gallery script to dynamically build a 4x2 grid of images with modal preview
 document.addEventListener('DOMContentLoaded', () => {
   const galleryGrid = document.getElementById('galleryGrid');
   const modalEl = document.getElementById('imageModal');
