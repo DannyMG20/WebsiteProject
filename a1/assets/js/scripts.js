@@ -4,8 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalImage = document.getElementById('modalImage');
   const modalTitle = document.getElementById('imageModalLabel');
 
-  if (!galleryGrid) return; // safety
-
   // 8 images for a 4x2 grid
   const images = [
     'assets/images/skills/1.png',
