@@ -1,0 +1,48 @@
+<?php $title = "Add New Skill"; ?>
+<?php include("includes/header.inc"); ?>
+<?php include("includes/nav.inc"); ?>
+    <main class="container-fluid d-flex flex-column pb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-10">
+                <h1>Add New Skill</h1>
+                <form id="addSkillForm" novalidate>
+                    <div class="mb-3">
+                        <label for="formTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="formTitle" placeholder="Enter skill title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="formDesc" class="form-label">Description</label>
+                        <textarea class="form-control" id="formDesc" rows="5" placeholder="Enter Description"
+                            required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="formCate" class="form-label">Category</label>
+                        <input type="text" class="form-control" id="formCate" placeholder="Enter skill category"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ratePerHour" class="form-label">Rate per Hour ($)</label>
+                        <input type="number" class="form-control" id="ratePerHour" placeholder="Enter rate per hour"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="levelSelect" class="form-label">Level</label>
+                        <select class="form-select" id="levelSelect" required>
+                            <option selected disabled value="">Please select</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="skillImage" class="form-label">Skill Image</label>
+                        <input type="file" class="form-control" id="skillImage" accept=".jpg,.jpeg,.png,.gif,.webp,image/*" required>
+                        <div id="errorMessage" class="alert alert-danger fade d-none mt-2" role="alert"></div>
+                    </div>
+                    <button type="submit" class="btn btn-ss">Submit</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script src="assets/js/scripts.js"></script>
+<?php include("includes/footer.inc"); ?>
