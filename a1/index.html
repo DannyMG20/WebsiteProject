@@ -1,178 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Ensures proper rendering and touch zooming on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home</title>
-    <meta name="author" content="Danial Gibson">
-    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <!-- Latest compiled and minified CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Latest compiled JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="author" content="Danial Gibson" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+    <!-- Bootstrap CSS (prebuilt styling and layout framework) -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Ysabeau+SC:wght@1..1000&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
-</head>
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap JavaScript (for interactive components like carousel, navbar, etc.) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Google Material Icons (used for search icon) -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!-- Preconnect for faster loading of Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Importing custom fonts from Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Ysabeau+SC:wght@1..1000&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS file for additional styles -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
 
-<body>
+  <body>
+    <!-- Header section with navigation bar -->
     <header class="header-expand-sm">
-        <nav class="navbar navbar-expand-sm justify-content-left">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img src="assets/images/SkillSwap_logo.png" alt="SkillSwap Logo" id="logo" class="logo">
-                </a>
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="skills.html">All Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="gallery.html">Gallery</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="add.html">Add Skill</a>
-                    </li>
-                </ul>
-                <form class="d-flex">
-                    <div class="input-group">
-                        <button class="btn btn-light d-flex align-items-center justify-content-center" type="submit">
-                            <span class="material-icons">search</span>
-                        </button>
-                        <input class="form-control me-2" type="text" placeholder="Search skills...">
-                    </div>
-                </form>
-            </div>
-        </nav>
-    </header>
-    <main class="container-fluid d-flex flex-column pb-5">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-10">
-                <h1>SkillSwap</h1>
-                <p>Browse the latest skills shared by our community.</p>
-                <!-- Carousel -->
-                <div id="skills-carousel" class="carousel slide" data-bs-ride="carousel">
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <img src="assets/images/skills/1.png" class="d-block" alt="Beginner Guitar Lessons">
-                            <div class="carousel-caption d-block">
-                                <p>Beginner Guitar Lessons</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/2.png" class="d-block" alt="Intermediate Fingerstyle">
-                            <div class="carousel-caption d-block">
-                                <p>Intermediate Fingerstyle</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/3.png" class="d-block" alt="Artisan Bread Baking">
-                            <div class="carousel-caption d-block">
-                                <p>Artisan Bread Baking</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/4.png" class="d-block" alt="French Pastry Making">
-                            <div class="carousel-caption d-block">
-                                <p>French Pastry Making</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/5.png" class="d-block" alt="Watercolor Basics">
-                            <div class="carousel-caption d-block">
-                                <p>Watercolor Basics</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/6.png" class="d-block"
-                                alt="Digital Illustration With Procreate">
-                            <div class="carousel-caption d-block">
-                                <p>Digital Illustration With Procreate</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/7.png" class="d-block" alt="Morning Vinvasa Flow">
-                            <div class="carousel-caption d-block">
-                                <p>Morning Vinvasa Flow</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/8.png" class="d-block" alt="Intro to PHP & MySQL">
-                            <div class="carousel-caption d-block">
-                                <p>Intro to PHP & MySQL</p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Controls -->
-                    <button class="carousel-control-prev" type="button" data-bs-target="#skills-carousel"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon"></span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#skills-carousel"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon"></span>
-                    </button>
-                </div>
-                <!-- Skills grid -->
-                <div class="skills my-5">
-                    <div class="row g-4">
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">Intro to PHP &amp; MySQL</p>
-                                    <p class="card-rate">Rate: $55.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">Intermediate Fingerstyle</p>
-                                    <p class="card-rate">Rate: $45.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">Artisan Bread Baking</p>
-                                    <p class="card-rate">Rate: $25.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">French Pastry Making</p>
-                                    <p class="card-rate">Rate: $50.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-    <footer>
+      <nav class="navbar navbar-expand-sm justify-content-left">
         <div class="container-fluid">
-            <div class="row justify-content-center">
-                <div class="col-12 col-md-10 col-lg-10 text-end">
-                    &copy;2025 SkillSwap. All rights reserved.
-                </div>
-            </div>
-        </div>
-    </footer>
-</body>
+          <!-- Website logo linking back to homepage -->
+          <a class="navbar-brand" href="index.html">
+            <img
+              src="assets/images/SkillSwap_logo.png"
+              alt="SkillSwap Logo"
+              id="logo"
+              class="logo"
+            />
+          </a>
+          <!-- Navigation menu -->
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="skills.html">All Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="add.html">Add Skill</a>
+            </li>
+          </ul>
 
+          <!-- Search form -->
+          <form class="d-flex">
+            <div class="input-group">
+              <!-- Search button with icon -->
+              <button
+                class="btn btn-light d-flex align-items-center justify-content-center"
+                type="submit"
+              >
+                <span class="material-icons">search</span>
+              </button>
+              <!-- Search input field -->
+              <input
+                class="form-control me-2"
+                type="text"
+                placeholder="Search skills..."
+              />
+            </div>
+          </form>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main content area -->
+    <main class="container-fluid d-flex flex-column pb-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-10">
+          <!-- Page title -->
+          <h1>SkillSwap</h1>
+          <p>Browse the latest skills shared by our community.</p>
+          <!-- Image carousel showing skill previews -->
+          <div
+            id="skills-carousel"
+            class="carousel slide"
+            data-bs-ride="carousel"
+          >
+            <div class="carousel-inner">
+              <!-- Each carousel item shows a skill with caption -->
+              <div class="carousel-item active">
+                <img
+                  src="assets/images/skills/1.png"
+                  class="d-block"
+                  alt="Beginner Guitar Lessons"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Beginner Guitar Lessons</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/2.png"
+                  class="d-block"
+                  alt="Intermediate Fingerstyle"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Intermediate Fingerstyle</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/3.png"
+                  class="d-block"
+                  alt="Artisan Bread Baking"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Artisan Bread Baking</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/4.png"
+                  class="d-block"
+                  alt="French Pastry Making"
+                />
+                <div class="carousel-caption d-block">
+                  <p>French Pastry Making</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/5.png"
+                  class="d-block"
+                  alt="Watercolor Basics"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Watercolor Basics</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/6.png"
+                  class="d-block"
+                  alt="Digital Illustration With Procreate"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Digital Illustration With Procreate</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/7.png"
+                  class="d-block"
+                  alt="Morning Vinvasa Flow"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Morning Vinvasa Flow</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="assets/images/skills/8.png"
+                  class="d-block"
+                  alt="Intro to PHP & MySQL"
+                />
+                <div class="carousel-caption d-block">
+                  <p>Intro to PHP & MySQL</p>
+                </div>
+              </div>
+            </div>
+            <!-- Carousel controls (previous/next buttons) -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#skills-carousel"
+              data-bs-slide="prev"
+            >
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#skills-carousel"
+              data-bs-slide="next"
+            >
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+          <!-- Skills grid section showing skill cards -->
+          <div class="skills my-5">
+            <div class="row g-4">
+              <!-- Each card represents a skill -->
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <p class="card-title">Intro to PHP &amp; MySQL</p>
+                    <p class="card-rate">Rate: $55.00/hr</p>
+                    <a href="#" class="btn">View Details</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <p class="card-title">Intermediate Fingerstyle</p>
+                    <p class="card-rate">Rate: $45.00/hr</p>
+                    <a href="#" class="btn">View Details</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <p class="card-title">Artisan Bread Baking</p>
+                    <p class="card-rate">Rate: $25.00/hr</p>
+                    <a href="#" class="btn">View Details</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <p class="card-title">French Pastry Making</p>
+                    <p class="card-rate">Rate: $50.00/hr</p>
+                    <a href="#" class="btn">View Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- End skills grid -->
+        </div>
+      </div>
+    </main>
+    <!-- Footer section -->
+    <footer>
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-10 col-lg-10 text-end">
+            &copy;2025 SkillSwap. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
