@@ -1,182 +1,215 @@
-html, body {
-    height: 100%;
-}
-
-header {
-    background-color: #cd4f07;
-    margin-bottom: 30px;
-}
-
-.navbar .nav-link {
-    color: #fff5f8 !important;
+/* ==========================
+   General Page Setup
+   ========================== */
+html,
+body {
+  height: 100%; /* Make sure body takes full height of viewport */
 }
 
 body {
-    background-color: #fff5f8;
-    font-family: "Ysabeau SC", sans-serif;
-    font-weight: bold;
-    min-height: 100vh;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
+  background-color: #fff5f8; /* Light background color */
+  font-family: "Ysabeau SC", sans-serif; /* Default body font */
+  font-weight: bold; /* Make text bold */
+  min-height: 100vh; /* Ensure body fills at least the full viewport height */
+  margin: 0; /* Remove default margin */
+  display: flex; /* Use flexbox to help push footer to bottom */
+  flex-direction: column; /* Stack content vertically */
 }
 
 main {
-    flex: 1 0 auto;
+  flex: 1 0 auto; /* Let main content grow and push footer down */
 }
 
-h1, h2, h3, h4, h5, h6 {
-    color: #cd4f07;
-    font-family: "Libre Baskerville", serif;
-    font-size: 50px;
+/* ==========================
+   Header & Navbar
+   ========================== */
+header {
+  background-color: #cd4f07; /* Orange background */
+  margin-bottom: 30px; /* Spacing below header */
+}
+
+.navbar .nav-link {
+  color: #fff5f8 !important; /* White navigation links */
 }
 
 .logo {
-    width: 50px;
-    height: auto;
+  width: 50px; /* Restrict logo size */
+  height: auto;
 }
 
+/* ==========================
+   Typography
+   ========================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #cd4f07; /* Orange headings */
+  font-family: "Libre Baskerville", serif; /* Serif font for headings */
+  font-size: 50px; /* Large font size for headings */
+}
+
+/* ==========================
+   Input & Search Styles
+   ========================== */
 .input-group .material-icons {
-    color: #333333;
-    opacity: 0.7;
+  color: #333333; /* Dark grey icon color */
+  opacity: 0.7; /* Slight transparency */
 }
 
 .input-group .form-control::placeholder {
-    color: #333333;
-    opacity: 0.7;
+  color: #333333; /* Dark grey placeholder text */
+  opacity: 0.7;
 }
 
+.form-control::placeholder {
+  opacity: 0.7; /* Lighter placeholder text for all inputs */
+}
+
+/* Red asterisk for required labels */
+.form-label.required::after {
+  content: " *"; /* Adds an asterisk after the label */
+  color: #dc3545; /* Bootstrap’s danger red */
+  font-weight: 700;
+  margin-left: 0.25rem;
+}
+
+/* ==========================
+   Buttons
+   ========================== */
 .skills .btn,
 .btn-ss {
-    background-color: #cd4f07;
-    color: #fff5f8;
-    font-weight: bold;
-    border-radius: 20px;
-    padding: 10px 20px;
+  background-color: #cd4f07; /* Orange button background */
+  color: #fff5f8; /* White text */
+  font-weight: bold;
+  border-radius: 20px; /* Rounded pill shape */
+  padding: 10px 20px;
 }
 
-
-
-/* Carousel styles */
-/* fixed size for each slide */
+/* ==========================
+   Carousel
+   ========================== */
+/* Fix the height of carousel slides */
 #skills-carousel .carousel-item {
-    height: 450px;
+  height: 450px;
 }
 #skills-carousel .carousel-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image covers the entire area */
-    display: block;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height of slide */
+  object-fit: cover; /* Keep aspect ratio and fill area */
+  display: block;
 }
-/* Carousel caption styles */
+
+/* Caption styling */
 #skills-carousel .carousel-caption {
-    bottom: 20px;
-    top: auto;
-    left: 0;
-    right: 0;
-    text-align: center;
+  bottom: 20px; /* Push caption slightly up from bottom */
+  top: auto;
+  left: 0;
+  right: 0;
+  text-align: center;
 }
 
 #skills-carousel .carousel-caption p {
-    background-color: rgba(51, 51, 51, 0.7);
-    color: #fff5f8;
-    padding: 14px 0;
-    border-radius: 8px;
-    font-weight: bold;
-    margin: 0 auto;
-    display: block;
-    width: 65%;
-    text-align: center;
-    
+  background-color: rgba(
+    51,
+    51,
+    51,
+    0.7
+  ); /* Semi-transparent dark background */
+  color: #fff5f8; /* White text */
+  padding: 14px 0;
+  border-radius: 8px; /* Rounded edges */
+  font-weight: bold;
+  margin: 0 auto;
+  display: block;
+  width: 65%; /* Caption not full width */
+  text-align: center;
 }
 
-/* skills grid styles */
+/* ==========================
+   Skills Grid (Cards)
+   ========================== */
 .skills .card {
-    border: 0;
-    border-radius: 14px;
+  border: 0; /* Remove default border */
+  border-radius: 14px; /* Rounded corners */
 }
 
 .skills .card-body {
-    background-color: #fff5f8;
-    padding: 20px;
+  background-color: #fff5f8; /* Match page background */
+  padding: 20px;
 }
 
 .skills .card-title {
-    font-size: 20px;
-    color: #cd4f07;
+  font-size: 20px;
+  color: #cd4f07; /* Orange for titles */
 }
 
 .skills .card-rate {
-    font-size: 16px;
+  font-size: 16px;
 }
 
-
-
-/* Table styles */
+/* ==========================
+   Tables
+   ========================== */
 table.table td,
 table.table th {
-    color: #000000;
+  color: #000000; /* Black table text */
 }
 
-/* ensures only text in the first column under title is purple */
+/* Only first column gets purple text */
 table.table td:first-child {
-    color:#6b5b95;
+  color: #6b5b95; /* Purple text */
 }
 
-/* gallery styles */
+/* ==========================
+   Gallery
+   ========================== */
 .tile-caption {
-    color: #000000;
+  color: #000000; /* Black text */
   font-family: "Ysabeau SC", sans-serif;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
 }
 
-/* form styles */
-.form-control::placeholder {
-    opacity: 0.7;
-}
-
-/* Red asterisk for required labels */
-.form-label.required::after {
-  content: " *";
-  color: #dc3545;          /* Bootstrap danger red */
-  font-weight: 700;
-  margin-left: .25rem;
-}
-
-
-
-/* Footer styles */
+/* ==========================
+   Footer
+   ========================== */
 footer {
-    flex-shrink: 0;
-    background: linear-gradient(to right, #cd4f07, #f6978e);
-    color: #fff5f8;
-    text-align: center;
-    padding-top: 60px;
-    padding-bottom: 30px;
-    position: relative;
+  flex-shrink: 0; /* Prevent footer from shrinking */
+  background: linear-gradient(
+    to right,
+    #cd4f07,
+    #f6978e
+  ); /* Gradient background */
+  color: #fff5f8; /* White text */
+  text-align: center;
+  padding-top: 60px;
+  padding-bottom: 30px;
+  position: relative;
 }
 
+/* Decorative orange line above footer text */
 footer::before {
-    content: "";
-    width: 60px;
-    height: 4px;
-    background: #cd4f07;
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: #cd4f07;
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-
-
-
+/* ==========================
+   Color Palette Reference
+   ========================== */
 /* 
-Color Palette:
-#cd4f07- orange
-#6b5b95 - purple              
-#fff5f8 - white
-#333333 - grey
-#f6978e - (for the gradient)
+#cd4f07 - orange (primary theme color)
+#6b5b95 - purple (accent, table text)
+#fff5f8 - off-white (background and text contrast)
+#333333 - grey (icons, placeholders)
+#f6978e - soft pink (gradient accent)
 */
