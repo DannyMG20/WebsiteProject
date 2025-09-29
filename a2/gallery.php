@@ -5,7 +5,7 @@
 
 <!-- Fetch latest 8 skills from database -->
 <?php 
-$stmt = $mysqli->prepare("SELECT id, title, image_path, alt_text FROM skills ORDER BY id DESC LIMIT 8");
+$stmt = $mysqli->prepare("SELECT id, skill_title, image_path, alt_text FROM skills ORDER BY id DESC LIMIT 8");
 $stmt->execute();
 $result = $stmt->get_result();
 ?>
@@ -18,7 +18,7 @@ $result = $stmt->get_result();
       <!-- php loop through database to get images for grid -->
       <div id="galleryGrid" class="row g-4 mb-5 row-cols-2 row-cols-lg-4">
         <?php while ($row = $result->fetch_assoc()):
-          $cardTitle = htmlspecialchars($row['title']);
+          $cardTitle = htmlspecialchars($row['skill_title']);
           $src       = htmlspecialchars($row['image_path']);
           $alt       = htmlspecialchars($row['alt_text']);
         ?>
