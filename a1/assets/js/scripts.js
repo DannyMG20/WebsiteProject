@@ -2,46 +2,15 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------ GALLERY PAGE ONLY ------------------------ */
   const galleryGrid = document.getElementById("galleryGrid"); // Container for gallery grid
-  const modalEl = document.getElementById("imageModal"); // Bootstrap modal element
   const modalImage = document.getElementById("modalImage"); // Image inside modal
 
   // Check if we're on the gallery page (grid + modal image must exist)
   if (galleryGrid && modalImage) {
-    // 8 images for a 4x2 grid
-    const images = [
-      {src: "assets/images/skills/1.png", title: "Beginner Guitar Lessons"},
-      {src: "assets/images/skills/2.png", title: "Intermediate Fingerstyle"},
-      {src: "assets/images/skills/3.png", title: "Artisan Bread Baking"},
-      {src: "assets/images/skills/4.png", title: "French Pastry Making"},
-      {src: "assets/images/skills/5.png", title: "Watercolor Basics"},
-      {src: "assets/images/skills/6.png",  title: "Digital Illustration with Procreate"},
-      {src: "assets/images/skills/7.png", title: "Morning Vinyasa Flow"},
-      {src: "assets/images/skills/8.png", title: "Intro to PHP &amp; MySQL"},
-    ];
-
-    // Set Bootstrap column layout: 2 cols on small screens, 4 cols on large screens
-    galleryGrid.classList.add("row-cols-2", "row-cols-lg-4");
-
-    // Build gallery grid dynamically using template strings
-    // Each item is a clickable link that opens the modal
-    galleryGrid.innerHTML = images.map(({ src, title }) => `
-      <div class="col">
-        <a href="#" class="tile d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="${src}" data-alt="${title}">
-          <div class="ratio ratio-1x1 rounded-3 overflow-hidden shadow-sm">
-            <img src="${src}" alt="${title}" class="w-100 h-100 object-fit-cover" 
-                 loading="lazy" decoding="async">
-          </div>
-          <div class="tile-caption text-center mt-2">${title}</div>
-        </a>
-      </div>
-    `).join("");
-
     // Event listener: when an image link is clicked, update modal with correct image
     galleryGrid.addEventListener("click", (e) => {
       const link = e.target.closest("a[data-bs-toggle='modal']"); // Only trigger on image links
       if (!link) return;
       e.preventDefault();
-
       // Set modal image src and alt based on clicked link
       modalImage.src = link.getAttribute("data-full");
       modalImage.alt = link.getAttribute("data-alt") || "Selected Skill";
