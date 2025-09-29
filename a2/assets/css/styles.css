@@ -8,7 +8,12 @@ header {
 }
 
 .navbar .nav-link {
-    color: #fff5f8 !important;
+    color: #fff5f8;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #6b5b95 !important;
 }
 
 body {
@@ -119,9 +124,20 @@ table.table th {
 }
 
 /* ensures only text in the first column under title is purple */
-table.table td:first-child {
-    color:#6b5b95;
+.table tbody tr td:first-child a {
+  color: #6b5b95; 
+  text-decoration: none;        
 }
+
+table tbody tr td:first-child a:hover {
+  color: #563d7c; /* darker shade and underline on hover */
+  text-decoration: underline;
+}
+
+table tbody tr td:first-child a:visited {
+  color: #4b3f63; /* darker shade on already visited links*/
+}
+
 
 /* gallery styles */
 .tile-caption {
