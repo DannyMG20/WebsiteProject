@@ -1,6 +1,16 @@
 <?php $title = "Home"; ?>
+<?php include("includes/db_connect.inc"); ?>
 <?php include("includes/header.inc"); ?>
 <?php include("includes/nav.inc"); ?>
+
+
+<!-- Fetch latest 4 skills from database -->
+<?php 
+$stmt = $mysqli->prepare("SELECT id, skill_title, image_path, alt_text FROM skills ORDER BY id DESC LIMIT 4");
+$stmt->execute();
+$result = $stmt->get_result();
+?>
+
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
