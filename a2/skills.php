@@ -1,6 +1,13 @@
 <?php $title = "All Skills"; ?>
+<?php include("includes/db_connect.inc"); ?>
 <?php include("includes/header.inc"); ?>
 <?php include("includes/nav.inc"); ?>
+
+<!-- Fetch all skills from database, ordered in descending order using id -->
+<?php $sql = "SELECT id, skill_title, category, skill_level, rate FROM skills"; 
+      $result = $mysqli->query($sql);
+?>
+
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
@@ -21,56 +28,19 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                <?php while ($row = $result->fetch_assoc()): 
+                                    $skillTitle = htmlspecialchars($row['skill_title']);
+                                    $category = htmlspecialchars($row['category']);
+                                    $level = htmlspecialchars(ucfirst($row['skill_level']));
+                                    $rate = number_format($row['rate'], 2);
+                                ?>
                                 <tr>
-                                    <td>Beginner Guitar Lessons</td>
-                                    <td>Music</td>
-                                    <td>Beginner</td>
-                                    <td>30.00</td>
+                                    <td><a href="details.php?id=<?= $row['id'] ?>"><?= $skillTitle ?></a></td>
+                                    <td><?= $category ?></td>
+                                    <td><?= $level ?></td>
+                                    <td><?= $rate ?></td>
                                 </tr>
-                                <tr>
-                                    <td>Intermediate Fingerstyle</td>
-                                    <td>Music</td>
-                                    <td>Intermediate</td>
-                                    <td>45.00</td>
-                                </tr>
-                                <tr>
-                                    <td>Artisan Bread Baking</td>
-                                    <td>Cooking</td>
-                                    <td>Beginner</td>
-                                    <td>25.00</td>
-                                </tr>
-                                <tr>
-                                    <td>French Pastry Making</td>
-                                    <td>Cooking</td>
-                                    <td>Expert</td>
-                                    <td>50.00</td>
-                                </tr>
-                                <tr>
-                                    <td>Watercolor Basics</td>
-                                    <td>Art</td>
-                                    <td>Beginner</td>
-                                    <td>20.00</td>
-                                </tr>
-                                <tr>
-                                    <td>Digital Illustration with Procreate</td>
-                                    <td>Art</td>
-                                    <td>Intermediate</td>
-                                    <td>40.00</td>
-                                </tr>
-                                <tr>
-                                    <td>Morning Vinyasa Flow</td>
-                                    <td>Wellness</td>
-                                    <td>Intermediate</td>
-                                    <td>35.00</td>
-                                </tr>
-                                <tr>
-                                    <td>Intro to PHP &amp; MySQL</td>
-                                    <td>Programming</td>
-                                    <td>Expert</td>
-                                    <td>55.00</td>
-                                </tr>
-
-
+                                <?php endwhile; ?>
                             </tbody>
                         </table>
                     </div>
