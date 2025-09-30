@@ -6,9 +6,10 @@
 
 <!-- Fetch latest 4 skills from database -->
 <?php 
-$stmt = $mysqli->prepare("SELECT id, skill_title, image_path, alt_text FROM skills ORDER BY id DESC LIMIT 4");
-$stmt->execute();
-$result = $stmt->get_result();
+$sql = "SELECT skill_id, title, rate_per_hr, image_path FROM skills ORDER BY created_at DESC LIMIT 4";
+$stmt = mysqli_prepare($mysqli, $sql);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 ?>
 
     <main class="container-fluid d-flex flex-column pb-5">
@@ -43,31 +44,6 @@ $result = $stmt->get_result();
                                 <p>French Pastry Making</p>
                             </div>
                         </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/5.png" class="d-block" alt="Watercolor Basics">
-                            <div class="carousel-caption d-block">
-                                <p>Watercolor Basics</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/6.png" class="d-block"
-                                alt="Digital Illustration With Procreate">
-                            <div class="carousel-caption d-block">
-                                <p>Digital Illustration With Procreate</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/7.png" class="d-block" alt="Morning Vinvasa Flow">
-                            <div class="carousel-caption d-block">
-                                <p>Morning Vinvasa Flow</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/images/skills/8.png" class="d-block" alt="Intro to PHP & MySQL">
-                            <div class="carousel-caption d-block">
-                                <p>Intro to PHP & MySQL</p>
-                            </div>
-                        </div>
                     </div>
                     <!-- Controls -->
                     <button class="carousel-control-prev" type="button" data-bs-target="#skills-carousel"
@@ -82,44 +58,33 @@ $result = $stmt->get_result();
                 <!-- Skills grid -->
                 <div class="skills my-5">
                     <div class="row g-4">
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">Intro to PHP &amp; MySQL</p>
-                                    <p class="card-rate">Rate: $55.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
+                        <?php if ($result && mysqli_num_rows($result) > 0): ?>
+                            <?php while ($row = mysqli_fetch_assoc($result)):
+                                $id    = (int)$row['skill_id'];
+                                $title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
+                                $rate  = number_format((float)$row['rate_per_hr'], 2);
+                            ?>
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <div class="card h-100">
+                                    <div class="card-body d-flex flex-column">
+                                    <p class="card-title mb-2"><?= $title ?></p>
+                                    <p class="card-rate text-muted mb-3">Rate: $<?= $rate ?>/hr</p>
+                                    <a href="details.php?id=<?= $id ?>" class="btn mt-auto">View Details</a>
+                                    </div>
                                 </div>
                             </div>
+                        <?php endwhile; ?>
+                        <?php else: ?>
+                        <div class="col-12">
+                            <div class="alert alert-info mb-0">No skills found yet.</div>
                         </div>
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">Intermediate Fingerstyle</p>
-                                    <p class="card-rate">Rate: $45.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">Artisan Bread Baking</p>
-                                    <p class="card-rate">Rate: $25.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-6 col-lg-3">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <p class="card-title">French Pastry Making</p>
-                                    <p class="card-rate">Rate: $50.00/hr</p>
-                                    <a href="#" class="btn">View Details</a>
-                                </div>
-                            </div>
-                        </div>
+                        <?php endif; ?>
                     </div>
                 </div>
+                <?php
+                if ($result) mysqli_free_result($result);
+                if ($stmt)   mysqli_stmt_close($stmt);
+                ?>
             </div>
         </div>
     </main>
