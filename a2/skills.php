@@ -4,7 +4,7 @@
 <?php include("includes/nav.inc"); ?>
 
 <!-- Fetch all skills from database, ordered in descending order using id -->
-<?php $sql = "SELECT id, skill_title, category, skill_level, rate FROM skills"; 
+<?php $sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC"; 
       $result = $mysqli->query($sql);
 ?>
 
@@ -29,13 +29,13 @@
                             </thead>
                             <tbody>
                                 <?php while ($row = $result->fetch_assoc()): 
-                                    $skillTitle = htmlspecialchars($row['skill_title']);
+                                    $skillTitle = htmlspecialchars($row['title']);
                                     $category = htmlspecialchars($row['category']);
-                                    $level = htmlspecialchars(ucfirst($row['skill_level']));
-                                    $rate = number_format($row['rate'], 2);
+                                    $level = htmlspecialchars(ucfirst($row['level']));
+                                    $rate = number_format($row['rate_per_hr'], 2);
                                 ?>
                                 <tr>
-                                    <td><a href="details.php?id=<?= $row['id'] ?>"><?= $skillTitle ?></a></td>
+                                    <td><a href="details.php?id=<?= $row['skill_id'] ?>"><?= $skillTitle ?></a></td>
                                     <td><?= $category ?></td>
                                     <td><?= $level ?></td>
                                     <td><?= $rate ?></td>
