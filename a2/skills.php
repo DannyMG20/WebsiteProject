@@ -1,10 +1,10 @@
-<?php $title = "All Skills"; ?>
-<?php include("includes/db_connect.inc"); ?>
-<?php include("includes/header.inc"); ?>
-<?php include("includes/nav.inc"); ?>
+<?php $title = "All Skills";
+include("includes/db_connect.inc");
+include("includes/header.inc");
+include("includes/nav.inc"); 
 
-<!-- Fetch all skills from database, ordered in descending order using id -->
-<?php $sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC"; 
+//Fetch all skills from database, ordered in descending order using id
+$sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC"; 
       $result = $mysqli->query($sql);
 ?>
 

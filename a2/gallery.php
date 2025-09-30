@@ -1,10 +1,10 @@
-<?php $title = "Gallery";?>
-<?php include("includes/db_connect.inc"); ?>
-<?php include("includes/header.inc"); ?>
-<?php include("includes/nav.inc"); ?>
-
-<!-- Fetch latest 8 skills from database -->
 <?php 
+//gallery.php
+$title = "Gallery";
+include("includes/db_connect.inc"); 
+include("includes/header.inc"); 
+include("includes/nav.inc"); 
+// Fetch latest 8 skills from database
 $stmt = $mysqli->prepare("SELECT created_at, title, description, image_path FROM skills ORDER BY created_at DESC LIMIT 8");
 $stmt->execute();
 $result = $stmt->get_result();

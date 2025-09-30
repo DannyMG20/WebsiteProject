@@ -1,11 +1,10 @@
-<?php $title = "Home"; ?>
-<?php include("includes/db_connect.inc"); ?>
-<?php include("includes/header.inc"); ?>
-<?php include("includes/nav.inc"); ?>
-
-
-<!-- Fetch latest 4 skills from database -->
 <?php 
+//index.php
+$title = "Home";
+include("includes/db_connect.inc");
+include("includes/header.inc");
+include("includes/nav.inc");
+// Fetch latest 4 skills from database 
 $sql = "SELECT skill_id, title, rate_per_hr, image_path FROM skills ORDER BY created_at DESC LIMIT 4";
 $stmt = mysqli_prepare($mysqli, $sql);
 mysqli_stmt_execute($stmt);

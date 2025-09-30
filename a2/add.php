@@ -1,6 +1,10 @@
-<?php $title = "Add New Skill"; ?>
-<?php include("includes/header.inc"); ?>
-<?php include("includes/nav.inc"); ?>
+<?php 
+//add.php
+$title = "Add New Skill";
+include("includes/db_connect.inc");
+include("includes/header.inc");
+include("includes/nav.inc"); 
+?>
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
