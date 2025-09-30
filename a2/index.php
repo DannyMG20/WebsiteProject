@@ -66,7 +66,7 @@ $result = mysqli_stmt_get_result($stmt);
                             ?>
                             <div class="col-12 col-sm-6 col-lg-3">
                                 <div class="card h-100">
-                                    <div class="card-body d-flex flex-column">
+                                    <div class="card-body d-flex flex-column align-items-start">
                                     <p class="card-title mb-2"><?= $title ?></p>
                                     <p class="card-rate text-muted mb-3">Rate: $<?= $rate ?>/hr</p>
                                     <a href="details.php?id=<?= $id ?>" class="btn mt-auto">View Details</a>
