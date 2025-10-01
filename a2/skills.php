@@ -7,8 +7,17 @@ include("includes/nav.inc");
 //Fetch all skills from database, ordered in descending order using id
 $sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC";
 $stmt = mysqli_prepare($mysqli, $sql);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
+$rows = [];
+if ($stmt && mysqli_stmt_execute($stmt)) {
+    $result = mysqli_stmt_get_result($stmt);
+    if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $rows[] = $row;
+    }
+     mysqli_free_result($result);
+    }
+mysqli_stmt_close($stmt);
+}
 ?>
 
     <main class="container-fluid d-flex flex-column pb-5">
@@ -31,19 +40,19 @@ $result = mysqli_stmt_get_result($stmt);
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php while ($row = $result->fetch_assoc()): 
+                                <?php foreach ($rows as $row): 
                                     $skillTitle = htmlspecialchars($row['title']);
                                     $category = htmlspecialchars($row['category']);
                                     $level = htmlspecialchars(ucfirst($row['level']));
                                     $rate = number_format($row['rate_per_hr'], 2);
                                 ?>
                                 <tr>
-                                    <td><a href="details.php?id=<?= $row['skill_id'] ?>"><?= $skillTitle ?></a></td>
+                                    <td><a href="details.php?id=<?= (int)$row['skill_id'] ?>"><?= $skillTitle ?></a></td>
                                     <td><?= $category ?></td>
                                     <td><?= $level ?></td>
                                     <td><?= $rate ?></td>
                                 </tr>
-                                <?php endwhile; ?>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
