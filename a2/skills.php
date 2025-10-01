@@ -1,11 +1,14 @@
-<?php $title = "All Skills";
+<?php 
+$page_title = "All Skills";
 include("includes/db_connect.inc");
 include("includes/header.inc");
 include("includes/nav.inc"); 
 
 //Fetch all skills from database, ordered in descending order using id
-$sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC"; 
-      $result = $mysqli->query($sql);
+$sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC";
+$stmt = mysqli_prepare($mysqli, $sql);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 ?>
 
     <main class="container-fluid d-flex flex-column pb-5">

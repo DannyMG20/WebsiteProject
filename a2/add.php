@@ -1,6 +1,6 @@
 <?php 
 //add.php
-$title = "Add New Skill";
+$page_title = "Add New Skill";
 include("includes/db_connect.inc");
 include("includes/header.inc");
 include("includes/nav.inc"); 

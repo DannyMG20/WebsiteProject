@@ -1,6 +1,6 @@
 <?php 
 //details.php
-$title = "Details";
+$page_title = "Details";
 include("includes/db_connect.inc");
 include("includes/header.inc");
 include("includes/nav.inc"); 
@@ -39,23 +39,16 @@ $cat = htmlspecialchars($skill['category']);
 $level = htmlspecialchars($skill['level']);
 $rate = number_format($skill['rate_per_hr'], 2);
 ?>
-
-    <main class="container-fluid d-flex flex-column pb-5">
+    <main class="container-fluid d-flex flex-column pb-5 details">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
                 <h1><?= $skillTitle ?></h1>
-                <img src="<?= $img ?>" class="img-fluid">
+                <img src="<?= $img ?>" class="img img-fluid" alt="<?= $skillTitle ?>">
                 <p class="mt-3"><?= $desc ?></p>
-                <p class="card-title">Category: <?= $cat ?></p>
-                <p class="card-title">Level: <?= $level ?></p>
-                <p class="card-title">Rate: <?= $rate ?></p>
-                
-            </div>
+                <p><span>Category:</span> <?= $cat ?></p>
+                <p><span>Level:</span> <?= $level ?></p>
+                <p><span>Rate:</span> <?= $rate ?></p>
         </div>
     </main>
-
-
-
-
     <script src="assets/js/scripts.js"></script>
 <?php include("includes/footer.inc"); ?>
