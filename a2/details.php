@@ -46,6 +46,9 @@ $rate = number_format($skill['rate_per_hr'], 2);
                 <h1><?= $skillTitle ?></h1>
                 <img src="<?= $img ?>" class="img-fluid">
                 <p class="mt-3"><?= $desc ?></p>
+                <p class="card-title">Category: <?= $cat ?></p>
+                <p class="card-title">Level: <?= $level ?></p>
+                <p class="card-title">Rate: <?= $rate ?></p>
                 
             </div>
         </div>
