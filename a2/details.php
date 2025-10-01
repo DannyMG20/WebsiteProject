@@ -38,8 +38,13 @@ if(!$stmt) {
     }
 }
 // Prepare data for display
-$img = htmlspecialchars($skill['image_path'] ?? '', ENT_QUOTES, 'UTF-8');
-$title = htmlspecialchars($skill['title'] ?? '', ENT_QUOTES, 'UTF-8');
+// Raw values from database
+$img_raw = $skill['image_path'] ?? '';
+$title_raw = $skill['title'] ?? '';
+// Escape for HTML output
+$img_esc = htmlspecialchars($img_raw, ENT_QUOTES, 'UTF-8');
+$title_esc = htmlspecialchars($title_raw, ENT_QUOTES, 'UTF-8');
+//rest of values
 $desc = htmlspecialchars($skill['description'] ?? '', ENT_QUOTES, 'UTF-8');
 $cat = htmlspecialchars($skill['category'] ?? '', ENT_QUOTES, 'UTF-8');
 $level = htmlspecialchars($skill['level'] ?? '', ENT_QUOTES, 'UTF-8');
@@ -48,8 +53,24 @@ $rate = number_format((float)($skill['rate_per_hr'] ?? 0), 2);
     <main class="container-fluid d-flex flex-column pb-5 details">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
-                <h1><?= $title ?></h1>
-                <img src="<?= $img ?>" class="img img-fluid" alt="<?= $title ?>">
+                <h1><?= $title_esc ?></h1>
+                <!-- Thumbnail -->
+                <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="<?= $img_raw ?>" data-alt="<?= $title_raw ?>">
+                <img src="<?= $img_esc ?>" alt="<?= $title_esc ?>" class="img-fluid details-thumb" loading="lazy" decoding="async">
+                </a>
+                <!-- Modal -->
+                <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true" role="dialog" aria-label="Image Preview">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body p-3">
+                                <img id="modalImage" class="img-fluid d-block mx-auto" alt="Selected Skill">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <p class="mt-3"><?= $desc ?></p>
                 <p><span>Category:</span> <?= $cat ?></p>
                 <p><span>Level:</span> <?= $level ?></p>

@@ -27,7 +27,7 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
       <h1>Skill Gallery</h1>
 
       <!-- php loop through database to get images for grid -->
-      <div id="galleryGrid" class="row g-4 mb-5 row-cols-2 row-cols-lg-4">
+      <div class="row g-4 mb-5 row-cols-2 row-cols-lg-4">
         <?php foreach ($rows as $row):
           $title = htmlspecialchars($row['title'] ?? '', ENT_QUOTES, 'UTF-8');
           $src = htmlspecialchars($row['image_path'] ?? '', ENT_QUOTES, 'UTF-8');
@@ -56,10 +56,8 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </main>
-
 <script src="assets/js/scripts.js"></script>
 <?php include("includes/footer.inc"); ?>

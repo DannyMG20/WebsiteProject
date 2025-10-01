@@ -1,23 +1,15 @@
 // Run script only after the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
-  /* ------------------------ GALLERY PAGE ONLY ------------------------ */
-  const galleryGrid = document.getElementById("galleryGrid"); // Container for gallery grid
-  const modalImage = document.getElementById("modalImage"); // Image inside modal
-
-  // Check if user is on the gallery page (grid + modal image must exist)
-  if (galleryGrid && modalImage) {
-    // Event listener: when an image link is clicked, update modal with correct image
-    galleryGrid.addEventListener("click", (e) => {
-      const link = e.target.closest("a[data-bs-toggle='modal']"); // Only trigger on image links
+  /* ------------------------ MODAL ------------------------ */
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest("a[data-bs-toggle='modal']");
       if (!link) return;
       e.preventDefault();
-      // Set modal image src and alt based on clicked link
-      modalImage.src = link.getAttribute("data-full");
-      modalImage.alt = link.getAttribute("data-alt") || "Selected Skill";
-    });
-  }
-  /* ------------------------ END GALLERY PAGE ------------------------ */
 
+      modalImage.src = link.getAttribute('data-full');
+      modalImage.alt = link.getAttribute('data-alt') || 'Selected Skill';
+    });
+  /* ------------------------ END MODAL ------------------------ */
 
 
   /* ------------------------ ADD SKILL PAGE ONLY ------------------------ */
