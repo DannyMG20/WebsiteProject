@@ -1,14 +1,26 @@
 <?php 
 //index.php
-$title = "Home";
+$page_title = "Home";
 include("includes/db_connect.inc");
 include("includes/header.inc");
 include("includes/nav.inc");
 // Fetch latest 4 skills from database 
 $sql = "SELECT skill_id, title, rate_per_hr FROM skills ORDER BY created_at DESC LIMIT 4";
 $stmt = mysqli_prepare($mysqli, $sql);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
+// Execute and fetch results
+$rows = [];
+if ($stmt) {
+    if (mysqli_stmt_execute($stmt)) {
+        $result = mysqli_stmt_get_result($stmt);
+        if ($result) {
+            while ($row = mysqli_fetch_assoc($result)) {
+                $rows[] = $row;
+            }
+            mysqli_free_result($result);
+        }
+    }
+    mysqli_stmt_close($stmt);
+}
 ?>
 
     <main class="container-fluid d-flex flex-column pb-5">
@@ -16,7 +28,7 @@ $result = mysqli_stmt_get_result($stmt);
             <div class="col-12 col-md-10 col-lg-10">
                 <h1>SkillSwap</h1>
                 <p>Browse the latest skills shared by our community.</p>
-                <!-- Carousel -->
+                <!-- Carousel (static) -->
                 <div id="skills-carousel" class="carousel slide" data-bs-ride="carousel">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
@@ -57,33 +69,29 @@ $result = mysqli_stmt_get_result($stmt);
                 <!-- Skills grid -->
                 <div class="skills my-5">
                     <div class="row g-4">
-                        <?php if ($result && mysqli_num_rows($result) > 0): ?>
-                            <?php while ($row = mysqli_fetch_assoc($result)):
-                                $id    = (int)$row['skill_id'];
-                                $title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
-                                $rate  = number_format((float)$row['rate_per_hr'], 2);
+                        <?php if (!empty($rows)): ?>
+                            <?php foreach ($rows as $row):
+                            $id = (int)$row['skill_id'];
+                            $skill_title = htmlspecialchars($row['title'] ?? '', ENT_QUOTES, 'UTF-8');
+                            $rate = number_format((float)$row['rate_per_hr'], 2);
                             ?>
                             <div class="col-12 col-sm-6 col-lg-3">
                                 <div class="card h-100">
                                     <div class="card-body d-flex flex-column align-items-start">
-                                    <p class="card-title mb-2"><?= $title ?></p>
-                                    <p class="card-rate text-muted mb-3">Rate: $<?= $rate ?>/hr</p>
-                                    <a href="details.php?id=<?= $id ?>" class="btn mt-auto">View Details</a>
+                                        <p class="card-title mb-2"><?= $skill_title ?></p>
+                                        <p class="card-rate text-muted mb-3">Rate: $<?= $rate ?>/hr</p>
+                                        <a href="details.php?id=<?= $id ?>" class="btn mt-auto">View Details</a>
                                     </div>
                                 </div>
                             </div>
-                        <?php endwhile; ?>
+                            <?php endforeach; ?>
                         <?php else: ?>
-                        <div class="col-12">
+                            <div class="col-12">
                             <div class="alert alert-info mb-0">No skills found yet.</div>
-                        </div>
+                            </div>
                         <?php endif; ?>
                     </div>
                 </div>
-                <?php
-                if ($result) mysqli_free_result($result);
-                if ($stmt)   mysqli_stmt_close($stmt);
-                ?>
             </div>
         </div>
     </main>
