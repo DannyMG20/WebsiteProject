@@ -49,8 +49,8 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-body p-3">
-              <a id="modalLink" href="#">
-              <img id="modalImage" class="img-fluid d-block mx-auto" alt="Selected Skill">
+              <a id="modalLink" href="#"></a>
+              <img id="modalImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" class="img-fluid d-block mx-auto" alt="Selected Skill">
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>

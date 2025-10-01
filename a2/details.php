@@ -63,7 +63,7 @@ $rate = number_format((float)($skill['rate_per_hr'] ?? 0), 2);
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
                             <div class="modal-body p-3">
-                                <img id="modalImage" class="img-fluid d-block mx-auto" alt="Selected Skill">
+                                <img id="modalImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" class="img-fluid d-block mx-auto" alt="Selected Skill">
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
@@ -76,6 +76,7 @@ $rate = number_format((float)($skill['rate_per_hr'] ?? 0), 2);
                 <p><span>Level:</span> <?= $level ?></p>
                 <p><span>Rate:</span> $<?= $rate ?></p>
         </div>
+    </div>
     </main>
     <script src="assets/js/scripts.js"></script>
 <?php include("includes/footer.inc"); ?>
