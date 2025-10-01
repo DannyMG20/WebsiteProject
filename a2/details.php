@@ -1,9 +1,9 @@
 <?php 
 //details.php
 $page_title = "Details";
-include("includes/db_connect.inc");
 include("includes/header.inc");
 include("includes/nav.inc"); 
+include("includes/db_connect.inc");
 
 // Get skill ID from query parameter
 $skill_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
@@ -15,7 +15,7 @@ if ($skill_id <= 0) {
 }
 // Fetch skill details from database
 $sql = "SELECT skill_id, title, description, category, image_path, rate_per_hr, level FROM skills WHERE skill_id = ?";
-$stmt = mysqli_prepare($mysqli, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 if(!$stmt) {
     http_response_code(500);
   echo '<main class="container py-5"><div class="alert alert-danger">Database error.</div></main>';

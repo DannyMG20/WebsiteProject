@@ -1,12 +1,12 @@
 <?php 
 //index.php
 $page_title = "Home";
-include("includes/db_connect.inc");
 include("includes/header.inc");
 include("includes/nav.inc");
+include("includes/db_connect.inc");
 // Fetch latest 4 skills from database 
 $sql = "SELECT skill_id, title, rate_per_hr FROM skills ORDER BY created_at DESC LIMIT 4";
-$stmt = mysqli_prepare($mysqli, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 // Execute and fetch results
 $rows = [];
 if ($stmt && mysqli_stmt_execute($stmt)) {

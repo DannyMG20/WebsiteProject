@@ -7,6 +7,9 @@
             </div>
         </div>
     </footer>
-</body>
 
+    <?php
+    //close DB connection
+    ?>
+</body>
 </html>

@@ -1,9 +1,9 @@
 <?php 
 //add.php
 $page_title = "Add New Skill";
-include("includes/db_connect.inc");
 include("includes/header.inc");
-include("includes/nav.inc"); 
+include("includes/nav.inc");
+include("includes/db_connect.inc"); 
 ?>
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">

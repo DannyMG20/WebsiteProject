@@ -6,16 +6,16 @@
                 </a>
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link <?= ($title === 'Home' ? 'active' : '') ?>" href="index.php">Home</a>
+                        <a class="nav-link <?= ($page_title === 'Home' ? 'active' : '') ?>" href="index.php">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= ($title === 'All Skills' ? 'active' : '') ?>" href="skills.php">All Skills</a>
+                        <a class="nav-link <?= ($page_title === 'All Skills' ? 'active' : '') ?>" href="skills.php">All Skills</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= ($title === 'Gallery' ? 'active' : '') ?>" href="gallery.php">Gallery</a>
+                        <a class="nav-link <?= ($page_title === 'Gallery' ? 'active' : '') ?>" href="gallery.php">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= ($title === 'Add New Skill' ? 'active' : '') ?>" href="add.php">Add Skill</a>
+                        <a class="nav-link <?= ($page_title === 'Add New Skill' ? 'active' : '') ?>" href="add.php">Add Skill</a>
                     </li>
                 </ul>
                 <form class="d-flex">

@@ -1,12 +1,12 @@
 <?php 
 //gallery.php
-include("includes/db_connect.inc"); 
 $page_title = "Gallery";
 include("includes/header.inc"); 
-include("includes/nav.inc"); 
+include("includes/nav.inc");
+include("includes/db_connect.inc");  
 // Fetch latest 8 skills from database
 $sql = ("SELECT created_at, title, description, image_path FROM skills ORDER BY created_at DESC LIMIT 8");
-$stmt = mysqli_prepare($mysqli, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 // Execute and fetch results
 $rows = [];
 if ($stmt && mysqli_stmt_execute($stmt)) {

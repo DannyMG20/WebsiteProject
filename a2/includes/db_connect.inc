@@ -1,10 +1,5 @@
 <?php
-// Development error reporting
-error_reporting(E_ALL);
-ini_set('display_errors', '1');
-
 $server = $_SERVER['SERVER_NAME'] ?? 'localhost';
-
 // Local DB server
 if ($server == 'localhost') {
     $db_host = 'localhost';
@@ -21,7 +16,7 @@ if ($server == 'localhost') {
 }
 
 // procedural mysqli_connect
-$mysqli = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
 
 // Connection check
 if (mysqli_connect_errno()) {
@@ -31,8 +26,8 @@ if (mysqli_connect_errno()) {
 }
 
 // Ensure UTF8MB4
-if (!mysqli_set_charset($mysqli, 'utf8mb4')) {
-    echo 'Error loading character set utf8mb4: ' . mysqli_error($mysqli);
+if (!mysqli_set_charset($conn, 'utf8mb4')) {
+    echo 'Error loading character set utf8mb4: ' . mysqli_error($conn);
     exit;
 }
 ?>
