@@ -14,17 +14,14 @@ if ($server == 'localhost') {
     $db_name = 's3785382';
     ini_set('display_errors', '0'); // Turn off errors for production
 }
-
 // procedural mysqli_connect
 $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
-
 // Connection check
 if (mysqli_connect_errno()) {
     // Helpful message in development — change for production
     echo 'Database connection failed: ' . mysqli_connect_error();
     exit;
 }
-
 // Ensure UTF8MB4
 if (!mysqli_set_charset($conn, 'utf8mb4')) {
     echo 'Error loading character set utf8mb4: ' . mysqli_error($conn);
