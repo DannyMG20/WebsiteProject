@@ -6,7 +6,7 @@ ini_set('display_errors', '1');
 $server = $_SERVER['SERVER_NAME'] ?? 'localhost';
 
 // Local DB server
-if ($server === 'localhost') {
+if ($server == 'localhost') {
     $db_host = 'localhost';
     $db_user = 'root';
     $db_pass = '';
@@ -17,6 +17,7 @@ if ($server === 'localhost') {
     $db_user = 's3785382';
     $db_pass = 'Saltlamp20?!';
     $db_name = 's3785382';
+    ini_set('display_errors', '0'); // Turn off errors for production
 }
 
 // procedural mysqli_connect
