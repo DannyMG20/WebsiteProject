@@ -1,7 +1,17 @@
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+//check if local or production server for error reporting
+$server = $_SERVER['SERVER_NAME'] ?? 'localhost';
+if ($server === 'localhost') {
+  ini_set('display_errors', 1);
+  error_reporting(E_ALL);
+} else {
+  ini_set('display_errors', 0);
+}
+if (session_status() === PHP_SESSION_NONE) session_start();
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -25,3 +35,11 @@ error_reporting(E_ALL);
 </head>
 
 <body>
+<?php if ($flash): ?>
+  <div class="container mt-3">
+    <div class="alert alert-<?= htmlspecialchars($flash['type'] ?? 'info') ?> alert-dismissible fade show">
+      <?= htmlspecialchars($flash['message'] ?? '') ?>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  </div>
+<?php endif; ?>
