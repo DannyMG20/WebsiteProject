@@ -5,7 +5,7 @@ include("includes/header.inc");
 include("includes/nav.inc");
 include("includes/db_connect.inc");  
 // Fetch latest 8 skills from database
-$sql = ("SELECT created_at, title, description, image_path FROM skills ORDER BY created_at DESC LIMIT 8");
+$sql = ("SELECT skill_id, created_at, title, description, image_path FROM skills ORDER BY created_at DESC LIMIT 8");
 $stmt = mysqli_prepare($conn, $sql);
 // Execute and fetch results
 $rows = [];
@@ -32,9 +32,10 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
           $title = htmlspecialchars($row['title'] ?? '', ENT_QUOTES, 'UTF-8');
           $src = htmlspecialchars($row['image_path'] ?? '', ENT_QUOTES, 'UTF-8');
           $alt = htmlspecialchars($row['description'] ?? '', ENT_QUOTES, 'UTF-8'); 
+          $id = (int)($row['skill_id'] ?? 0);
         ?>
           <div class="col">
-            <a href="#" class="tile d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="<?= $src ?>" data-alt="<?= $alt ?>">
+            <a href="#" class="tile d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="<?= $src ?>" data-alt="<?= $alt ?>" data-id="<?= $id ?>">
               <div class="ratio ratio-1x1 rounded-3 overflow-hidden shadow-sm">
                 <img src="<?= $src ?>" alt="<?= $alt ?>" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async">
               </div>
@@ -48,6 +49,7 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-body p-3">
+              <a id="modalLink" href="#">
               <img id="modalImage" class="img-fluid d-block mx-auto" alt="Selected Skill">
             </div>
             <div class="modal-footer">
