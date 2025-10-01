@@ -1,7 +1,7 @@
 <?php 
 //gallery.php
-$title = "Gallery";
 include("includes/db_connect.inc"); 
+$title = "Gallery";
 include("includes/header.inc"); 
 include("includes/nav.inc"); 
 // Fetch latest 8 skills from database
