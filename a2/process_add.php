@@ -36,7 +36,7 @@ if (!in_array($ext, $allowed)) {
   back_with('danger', 'Invalid file type. Allowed types: JPG, PNG, GIF, WEBP.');
 }
 
-$sql = "INSERT INTO skills (title, description, category, rate_per_hr, level, image_path) VALUES (?, ?, ?, ?, ?, '')";
+$sql = "INSERT INTO skills (title, description, category, rate_per_hr, level) VALUES (?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);
 if (!$stmt) {
   back_with('danger', 'Database error');
