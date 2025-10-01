@@ -9,8 +9,7 @@ $sql = "SELECT skill_id, title, rate_per_hr FROM skills ORDER BY created_at DESC
 $stmt = mysqli_prepare($mysqli, $sql);
 // Execute and fetch results
 $rows = [];
-if ($stmt) {
-    if (mysqli_stmt_execute($stmt)) {
+if ($stmt && mysqli_stmt_execute($stmt)) {
         $result = mysqli_stmt_get_result($stmt);
         if ($result) {
             while ($row = mysqli_fetch_assoc($result)) {
@@ -18,7 +17,6 @@ if ($stmt) {
             }
             mysqli_free_result($result);
         }
-    }
     mysqli_stmt_close($stmt);
 }
 ?>
