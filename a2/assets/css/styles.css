@@ -116,6 +116,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
+/* details page styles */
+.details img {
+    width: 25%;
+    object-fit: cover;
+}
+
+.details span {
+    color: #cd4f07 !important;
+}
+
 
 /* Table styles */
 table.table td,
