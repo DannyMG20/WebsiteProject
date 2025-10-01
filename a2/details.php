@@ -74,7 +74,7 @@ $rate = number_format((float)($skill['rate_per_hr'] ?? 0), 2);
                 <p class="mt-3"><?= $desc ?></p>
                 <p><span>Category:</span> <?= $cat ?></p>
                 <p><span>Level:</span> <?= $level ?></p>
-                <p><span>Rate:</span> <?= $rate ?></p>
+                <p><span>Rate:</span> $<?= $rate ?></p>
         </div>
     </main>
     <script src="assets/js/scripts.js"></script>
