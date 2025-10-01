@@ -41,9 +41,9 @@ mysqli_stmt_close($stmt);
                             </thead>
                             <tbody>
                                 <?php foreach ($rows as $row): 
-                                    $skillTitle = htmlspecialchars($row['title']);
-                                    $category = htmlspecialchars($row['category']);
-                                    $level = htmlspecialchars(ucfirst($row['level']));
+                                    $skillTitle = htmlspecialchars($row['title'] ?? '', ENT_QUOTES, 'UTF-8');
+                                    $category = htmlspecialchars($row['category'] ?? '', ENT_QUOTES, 'UTF-8');
+                                    $level = htmlspecialchars(ucfirst($row['level'] ?? ''), ENT_QUOTES, 'UTF-8');
                                     $rate = number_format($row['rate_per_hr'], 2);
                                 ?>
                                 <tr>
