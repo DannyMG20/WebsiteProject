@@ -10,6 +10,9 @@
 
     <?php
     //close DB connection
+    if (isset($conn) && $conn instanceof mysqli) {
+        mysqli_close($conn);
+    }
     ?>
 </body>
 </html>
