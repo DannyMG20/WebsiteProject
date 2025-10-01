@@ -1,14 +1,22 @@
 // Run script only after the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------ MODAL ------------------------ */
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest("a[data-bs-toggle='modal']");
-      if (!link) return;
-      e.preventDefault();
+  const modalEl = document.getElementById("imageModal");
+  modalEl.addEventListener("show.bs.modal", (event) => {
+    const trigger = event.relatedTarget;
+    if (!trigger) return;
 
-      modalImage.src = link.getAttribute('data-full');
-      modalImage.alt = link.getAttribute('data-alt') || 'Selected Skill';
-    });
+    const full = trigger.getAttribute("data-full") || '';
+    const alt = trigger.getAttribute("data-alt") || '';
+    const id = trigger.getAttribute("data-id") || '';
+
+    const img = document.getElementById("modalImage");
+    const link = document.getElementById("modalLink");
+
+    img.src = full;
+    img.alt = alt;
+    link.href = 'details.php?id=' + id;
+  });
   /* ------------------------ END MODAL ------------------------ */
 
 
