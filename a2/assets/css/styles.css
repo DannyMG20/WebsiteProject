@@ -116,6 +116,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
+/* details page styles */
+.details span {
+    color: #cd4f07 !important;
+}
+
 
 /* Table styles */
 table.table td,
@@ -137,7 +142,6 @@ table tbody tr td:first-child a:hover {
 table tbody tr td:first-child a:visited {
   color: #4b3f63; /* darker shade on already visited links*/
 }
-
 
 /* gallery styles */
 .tile-caption {

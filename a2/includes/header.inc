@@ -1,6 +1,6 @@
 <?php
-error_reporting(E_ALL);
 ini_set('display_errors', 1);
+error_reporting(E_ALL);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -8,7 +8,7 @@ ini_set('display_errors', 1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $title ?></title>
+    <title><?php echo $page_title ?></title>
     <meta name="author" content="Danial Gibson">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <!-- Latest compiled and minified CSS -->

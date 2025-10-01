@@ -1,11 +1,23 @@
-<?php $title = "All Skills";
-include("includes/db_connect.inc");
+<?php 
+$page_title = "All Skills";
 include("includes/header.inc");
 include("includes/nav.inc"); 
+include("includes/db_connect.inc");
 
 //Fetch all skills from database, ordered in descending order using id
-$sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC"; 
-      $result = $mysqli->query($sql);
+$sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC";
+$stmt = mysqli_prepare($conn, $sql);
+$rows = [];
+if ($stmt && mysqli_stmt_execute($stmt)) {
+    $result = mysqli_stmt_get_result($stmt);
+    if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $rows[] = $row;
+    }
+     mysqli_free_result($result);
+    }
+mysqli_stmt_close($stmt);
+}
 ?>
 
     <main class="container-fluid d-flex flex-column pb-5">
@@ -28,19 +40,19 @@ $sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM sk
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php while ($row = $result->fetch_assoc()): 
-                                    $skillTitle = htmlspecialchars($row['title']);
-                                    $category = htmlspecialchars($row['category']);
-                                    $level = htmlspecialchars(ucfirst($row['level']));
+                                <?php foreach ($rows as $row): 
+                                    $skillTitle = htmlspecialchars($row['title'] ?? '', ENT_QUOTES, 'UTF-8');
+                                    $category = htmlspecialchars($row['category'] ?? '', ENT_QUOTES, 'UTF-8');
+                                    $level = htmlspecialchars($row['level'] ?? '', ENT_QUOTES, 'UTF-8');
                                     $rate = number_format($row['rate_per_hr'], 2);
                                 ?>
                                 <tr>
-                                    <td><a href="details.php?id=<?= $row['skill_id'] ?>"><?= $skillTitle ?></a></td>
+                                    <td><a href="details.php?id=<?= (int)$row['skill_id'] ?>"><?= $skillTitle ?></a></td>
                                     <td><?= $category ?></td>
                                     <td><?= $level ?></td>
                                     <td><?= $rate ?></td>
                                 </tr>
-                                <?php endwhile; ?>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
