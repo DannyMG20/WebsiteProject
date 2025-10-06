@@ -18,7 +18,7 @@ if ($server == 'localhost') {
 $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
 // Connection check
 if (mysqli_connect_errno()) {
-    // Helpful message in development — change for production
+    // Connection failed
     echo 'Database connection failed: ' . mysqli_connect_error();
     exit;
 }
