@@ -34,13 +34,16 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
           $alt = htmlspecialchars($row['description'] ?? '', ENT_QUOTES, 'UTF-8'); 
           $id = (int)($row['skill_id'] ?? 0);
         ?>
-          <div class="col">
-            <a href="#" class="tile d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="<?= $src ?>" data-alt="<?= $alt ?>" data-id="<?= $id ?>">
+          <div class="col gallery-tile">
+            <!-- Image opens modal -->
               <div class="ratio ratio-1x1 rounded-3 overflow-hidden shadow-sm">
-                <img src="<?= $src ?>" alt="<?= $alt ?>" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async">
+                <img src="<?= $src ?>" alt="<?= $alt ?>" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async" role="button" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="<?= $src ?>" data-alt="<?= $alt ?>" data-id="<?= $id ?>">
               </div>
-              <div class="tile-caption text-center mt-2"><?= $title ?></div>
-            </a>
+            <!-- Link to details page with skill id as query parameter only on text -->
+            <div class="tile-caption text-center mt-2">
+              <a href="details.php?id=<?= $id ?>" class="text-decoration-none"><?= $title ?>
+              </a>
+            </div>
           </div>
         <?php endforeach; ?>
       </div>
