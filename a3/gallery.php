@@ -40,8 +40,8 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
                 <img src="<?= $src ?>" alt="<?= $alt ?>" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async" role="button" data-bs-toggle="modal" data-bs-target="#imageModal" data-full="<?= $src ?>" data-alt="<?= $alt ?>" data-id="<?= $id ?>">
               </div>
             <!-- Link to details page with skill id as query parameter only on text -->
-            <div class="tile-caption text-center mt-2">
-              <a href="details.php?id=<?= $id ?>" class="text-decoration-none"><?= $title ?>
+            <div class="text-center mt-2">
+              <a href="details.php?id=<?= $id ?>" class="text-decoration-none tile-caption"><?= $title ?>
               </a>
             </div>
           </div>
