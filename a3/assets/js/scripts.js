@@ -118,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
       errorEl.textContent = msg;
       errorEl.classList.remove("d-none");
       errorEl.classList.add("show");
+      inputEl.classList.add("is-invalid");
       inputEl.setAttribute("aria-invalid", "true");
       inputEl.setAttribute("aria-describedby", "errorEl.id");
     };
@@ -125,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hideError = (inputEl, errorEl) => {
       errorEl.classList.remove("show");
       errorEl.classList.add("d-none");
+      inputEl.classList.remove("is-invalid");
       inputEl.removeAttribute("aria-invalid");
       inputEl.removeAttribute("aria-describedby");
     };
@@ -132,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Email validation
     let emailIsValid = false;
     const validateEmail = () => {
-      const value = emailInput.value.trim();
+      const value = emailInput.value.trim(); 
       if (!emailRegex.test(value)) {
         emailIsValid = false;
         showError(emailInput, errorEmail, emailMessage);
