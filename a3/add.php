@@ -42,6 +42,12 @@ include("includes/db_connect.inc");
                         <div id="errorSkill" class="alert alert-danger fade d-none mt-2" role="alert"></div>
                     </div>
                     <button type="submit" name="submit" value="Insert" class="btn btn-ss">Submit</button>
+                    <div class="mt-3 text-center">
+                    <?php
+                    require_once 'includes/flash.inc';
+                    flash_show();
+                    ?>
+                    </div>
                 </form>
             </div>
         </div>
