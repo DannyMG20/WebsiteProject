@@ -10,19 +10,29 @@ include("includes/db_connect.inc");
             <div class="col-12 col-md-10 col-lg-10">
                 <h1>Register</h1>
                 <form id="registerForm" method="post" action="process_register.php">
-                    <div class="mb-3">
-                        <label for="formUsername" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="formUsername" name="username" placeholder="Enter username" required>
-                        <label for="formEmail" class="form-label">Email</label>
-                        <input type="text" class="form-control" id="formEmail" name="email" placeholder="Enter email" required>
-                        <label for="formPassword" class="form-label">Password</label>
-                        <input type="text" class="form-control" id="formPassword" name="password" placeholder="Enter password" required>
-                        <label for="formMatch" class="form-label">Re-enter password</label>
-                        <input type="text" class="form-control" id="formMatch" name="match" placeholder="Re-enter password" required>
-                        <label for="formBio" class="form-label">Bio</label>
-                        <textarea class="form-control" id="formBio" name="bio" rows="5" placeholder="Enter bio" required></textarea>
-                    </div>
-                    <button type="register" name="register" value="Insert" class="btn btn-ss">Register</button>
+                <div class="mb-3">
+                    <label for="formUsername" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="formUsername" name="username" placeholder="Enter username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="formEmail" class="form-label">Email</label>
+                    <input type="text" class="form-control" id="formEmail" name="email" placeholder="Enter email" required>
+                    <div id="errorEmail" class="alert alert-danger fade d-none mt-2" role="alert"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="formPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="formPassword" name="password" placeholder="Enter password" required>
+                </div>
+                <div class="mb-3">
+                    <label for="formMatch" class="form-label">Re-enter password</label>
+                    <input type="password" class="form-control" id="formMatch" name="match" placeholder="Re-enter password" required>
+                    <div id="errorPassword" class="alert alert-danger fade d-none mt-2" role="alert"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="formBio" class="form-label">Bio</label>
+                    <textarea class="form-control" id="formBio" name="bio" rows="5" placeholder="Enter bio" required></textarea>
+                </div>
+                <button type="submit" name="register" value="Insert" class="btn btn-ss">Register</button>
                 </form>
             </div>
         </div>
