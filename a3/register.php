@@ -16,7 +16,7 @@ include("includes/db_connect.inc");
                 </div>
                 <div class="mb-3">
                     <label for="formEmail" class="form-label">Email</label>
-                    <input type="text" class="form-control" id="formEmail" name="email" placeholder="Enter email" required>
+                    <input type="email" class="form-control" id="formEmail" name="email" placeholder="Enter email" required>
                     <div id="errorEmail" class="alert alert-danger fade d-none mt-2" role="alert"></div>
                 </div>
                 <div class="mb-3">
