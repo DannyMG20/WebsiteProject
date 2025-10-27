@@ -19,6 +19,14 @@
                     </li>
                 </ul>
                 <form class="d-flex">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link <?= ($page_title === 'Login' ? 'active' : '') ?>" href="login.php">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?= ($page_title === 'Register' ? 'active' : '') ?>" href="register.php">Register</a>
+                        </li>
+                    </ul>
                     <div class="input-group">
                         <button class="btn btn-light d-flex align-items-center justify-content-center" type="submit">
                             <span class="material-icons">search</span>
