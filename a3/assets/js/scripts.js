@@ -2,21 +2,24 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------ MODAL ------------------------ */
   const modalEl = document.getElementById("imageModal");
-  modalEl.addEventListener("show.bs.modal", (event) => {
-    const trigger = event.relatedTarget;
-    if (!trigger) return;
+  if (modalEl) {
+    modalEl.addEventListener("show.bs.modal", (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
 
-    const full = trigger.getAttribute("data-full") || '';
-    const alt = trigger.getAttribute("data-alt") || '';
-    const id = trigger.getAttribute("data-id") || '';
+      const full = trigger.getAttribute("data-full") || '';
+      const alt = trigger.getAttribute("data-alt") || '';
+      const id = trigger.getAttribute("data-id") || '';
 
-    const img = document.getElementById("modalImage");
-    const link = document.getElementById("modalLink");
+      const img = document.getElementById("modalImage");
+      const link = document.getElementById("modalLink");
 
-    img.src = full;
-    img.alt = alt;
-    link.href = 'details.php?id=' + id;
-  });
+      img.src = full;
+      img.alt = alt;
+      link.href = 'details.php?id=' + id;
+    });
+  }
+
   /* ------------------------ END MODAL ------------------------ */
 
 
@@ -88,14 +91,81 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------ END ADD SKILL PAGE ------------------------ */
 
   /* ------------------------ REGISTER PAGE ONLY ------------------------ */
-    document.querySelectorAll("#registerForm .mb-3").forEach((group) => {
-    const requiredField = group.querySelector("input[required], select[required], textarea[required]");
-    const label = group.querySelector("label.form-label");
-    if (requiredField && label) label.classList.add("required");
-    });
-    const formRegister = document.getElementById("registerForm"); // Skill submission form
-    const errorRegister = document.getElementById("errorRegister"); // Error message box
+document.querySelectorAll("#registerForm .mb-3").forEach((group) => {
+  const requiredField = group.querySelector("input[required], select[required], textarea[required]");
+  const label = group.querySelector("label.form-label");
+  if (requiredField && label) label.classList.add("required");
+});
 
+const formRegister = document.getElementById("registerForm");
+const emailInput = document.getElementById("formEmail");
+const passwordInput = document.getElementById("formPassword");
+const matchInput = document.getElementById("formMatch");
+const errorRegister = document.getElementById("errorRegister"); // main error message box
+
+if (formRegister && errorRegister) {
+  // Email regex
+  const emailRegex = "/^[\w._%+-]+@[\w.-]+\.[A-Za-z]{2,6}$/";
+  const emailMessage = "Please enter a valid email address.";
+  const passwordMessage = "Passwords must match.";
+
+  // Generic helpers that accept a specific input
+  const showError = (inputEl, msg) => {
+    errorRegister.textContent = msg;
+    errorRegister.classList.remove("d-none");
+    errorRegister.classList.add("show");
+    inputEl.setAttribute("aria-invalid", "true");
+    inputEl.setAttribute("aria-describedby", "errorRegister");
+  };
+
+  const hideError = (inputEl) => {
+    errorRegister.classList.remove("show");
+    errorRegister.classList.add("d-none");
+    inputEl.removeAttribute("aria-invalid");
+    inputEl.removeAttribute("aria-describedby");
+  };
+
+  // Email validation
+  let emailIsValid = false;
+  emailInput.addEventListener("input", () => {
+    if (!emailRegex.test(emailInput.value.trim())) {
+      emailIsValid = false;
+      showError(emailInput, emailMessage);
+    } else {
+      emailIsValid = true;
+      hideError(emailInput);
+    }
+  });
+
+  // Password match validation
+  let passwordsMatch = false;
+  const checkPasswords = () => {
+    if (passwordInput.value !== matchInput.value) {
+      passwordsMatch = false;
+      showError(matchInput, passwordMessage);
+    } else {
+      passwordsMatch = true;
+      hideError(matchInput);
+    }
+  };
+  passwordInput.addEventListener("input", checkPasswords);
+  matchInput.addEventListener("input", checkPasswords);
+
+  // Validate again on submit
+  formRegister.addEventListener("submit", (e) => {
+    if (!emailIsValid) {
+      e.preventDefault();
+      showError(emailInput, emailMessage);
+    } else if (!passwordsMatch) {
+      e.preventDefault();
+      showError(matchInput, passwordMessage);
+    } else {
+      hideError(emailInput);
+      hideError(matchInput);
+    }
+  });
+  }
+    /* ------------------------ END REGISTER PAGE ------------------------ */
 
 
 
