@@ -16,8 +16,7 @@ include("includes/db_connect.inc");
                     </div>
                     <div class="mb-3">
                         <label for="formDesc" class="form-label">Description</label>
-                        <textarea class="form-control" id="formDesc" name="description" rows="5" placeholder="Enter Description"
-                            required></textarea>
+                        <textarea class="form-control" id="formDesc" name="description" rows="5" placeholder="Enter Description" required></textarea>
                     </div>
                     <div class="mb-3">
                         <label for="formCate" class="form-label">Category</label>
@@ -40,7 +39,7 @@ include("includes/db_connect.inc");
                     <div class="mb-3">
                         <label for="skillImage" class="form-label">Skill Image</label>
                         <input type="file" class="form-control" id="skillImage" name="image_path" accept=".jpg,.jpeg,.png,.gif,.webp,image/*" required>
-                        <div id="errorMessage" class="alert alert-danger fade d-none mt-2" role="alert"></div>
+                        <div id="errorSkill" class="alert alert-danger fade d-none mt-2" role="alert"></div>
                     </div>
                     <button type="submit" name="submit" value="Insert" class="btn btn-ss">Submit</button>
                 </form>
