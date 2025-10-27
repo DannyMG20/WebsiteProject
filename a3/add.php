@@ -26,8 +26,7 @@ include("includes/db_connect.inc");
                     </div>
                     <div class="mb-3">
                         <label for="ratePerHour" class="form-label">Rate per Hour ($)</label>
-                        <input type="number" class="form-control" id="ratePerHour" name="rate_per_hr" placeholder="Enter rate per hour"
-                            required>
+                        <input type="number" class="form-control" id="ratePerHour" name="rate_per_hr" placeholder="Enter rate per hour" step="0.01" min="0" required>
                     </div>
                     <div class="mb-3">
                         <label for="levelSelect" class="form-label">Level</label>
