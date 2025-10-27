@@ -10,8 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $username = trim($_POST['username'] ?? '');
 $email = trim($_POST['email'] ?? '');
-$password = trim($_POST['password'] ?? '');
-$match = trim($_POST['match'] ?? '');
+$password = ($_POST['password'] ?? '');
+$match = ($_POST['match'] ?? '');
 $bio = trim($_POST['bio'] ?? '');
 
 // Validate required fields
