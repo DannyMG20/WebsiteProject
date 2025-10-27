@@ -33,6 +33,12 @@ include("includes/db_connect.inc");
                     <textarea class="form-control" id="formBio" name="bio" rows="5" placeholder="Enter bio" required></textarea>
                 </div>
                 <button type="submit" name="submit" value="Insert" class="btn btn-ss">Register</button>
+                <div class="mt-3 text-center>
+                <?php
+                require_once 'includes/flash.inc';
+                flash_show();
+                ?>
+                </div>
                 </form>
             </div>
         </div>

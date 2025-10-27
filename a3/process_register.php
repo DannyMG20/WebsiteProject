@@ -1,14 +1,8 @@
 <?php
 //process_register.php
-if (session_status() === PHP_SESSION_NONE) session_start();
-include("includes/db_connect.inc");
+require_once 'includes/flash.inc';
+require_once 'includes/db_connect.inc';
 
-// function to call when redirecting back to register.php with message
-function back_with(string $type, string $msg): void {
-  $_SESSION['flash'] = ['type' => $type, 'message' => $msg];
-  header('Location: register.php');
-  exit;
-}
 
 if (!isset($_POST['submit'])) {
   back_with('danger', 'Invalid form submission.');
