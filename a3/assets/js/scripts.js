@@ -29,12 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (requiredField && label) label.classList.add("required");
   });
 
-  const form = document.getElementById("addSkillForm"); // Skill submission form
+  const formSkill = document.getElementById("addSkillForm"); // Skill submission form
   const imageInput = document.getElementById("skillImage"); // File input
-  const errorMessage = document.getElementById("errorMessage"); // Error message box
+  const errorSkill = document.getElementById("errorSkill"); // Error message box
 
   // Only run validation if form exists on page
-  if (form && imageInput && errorMessage) {
+  if (formSkill && imageInput && errorSkill) {
     // Allowed image types (extensions)
     const validImageTypes = ["jpg", "jpeg", "png", "gif", "webp"];
     const prettyList = ["JPG", "PNG", "GIF", "WEBP"]; // For user-friendly error message
@@ -52,17 +52,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Show error message under input
     const showError = (msg) => {
-      errorMessage.textContent = msg;
-      errorMessage.classList.remove("d-none");
-      errorMessage.classList.add("show");
+      errorSkill.textContent = msg;
+      errorSkill.classList.remove("d-none");
+      errorSkill.classList.add("show");
       imageInput.setAttribute("aria-invalid", "true"); // Accessibility: mark invalid
-      imageInput.setAttribute("aria-describedby", "errorMessage");
+      imageInput.setAttribute("aria-describedby", "errorSkill");
     };
 
     // Hide error message
     const hideError = () => {
-      errorMessage.classList.remove("show");
-      errorMessage.classList.add("d-none");
+      errorSkill.classList.remove("show");
+      errorSkill.classList.add("d-none");
       imageInput.removeAttribute("aria-invalid");
       imageInput.removeAttribute("aria-describedby");
     };
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Validate again on form submission
-    form.addEventListener("submit", (e) => {
+    formSkill.addEventListener("submit", (e) => {
       const file = imageInput.files[0];
       if (!isValidImage(file)) {
         e.preventDefault(); // Stop form from submitting
@@ -86,4 +86,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   /* ------------------------ END ADD SKILL PAGE ------------------------ */
+
+  /* ------------------------ REGISTER PAGE ONLY ------------------------ */
+    document.querySelectorAll("#registerForm .mb-3").forEach((group) => {
+    const requiredField = group.querySelector("input[required], select[required], textarea[required]");
+    const label = group.querySelector("label.form-label");
+    if (requiredField && label) label.classList.add("required");
+    });
+    const formRegister = document.getElementById("registerForm"); // Skill submission form
+    const errorRegister = document.getElementById("errorRegister"); // Error message box
+
+
+
+
 });
