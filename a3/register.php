@@ -32,7 +32,7 @@ include("includes/db_connect.inc");
                     <label for="formBio" class="form-label">Bio</label>
                     <textarea class="form-control" id="formBio" name="bio" rows="5" placeholder="Enter bio" required></textarea>
                 </div>
-                <button type="submit" name="register" value="Insert" class="btn btn-ss">Register</button>
+                <button type="submit" name="submit" value="Insert" class="btn btn-ss">Register</button>
                 </form>
             </div>
         </div>
