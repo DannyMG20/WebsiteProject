@@ -8,7 +8,7 @@ include("includes/db_connect.inc");
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
-                <h1>Regsiter</h1>
+                <h1>Register</h1>
                 <form action="process_register.php" method="post">
                     <div class="mb-3">
                         <label for="formUsername" class="form-label">Username</label>
