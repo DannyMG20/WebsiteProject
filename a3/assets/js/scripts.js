@@ -7,27 +7,28 @@ document.addEventListener("DOMContentLoaded", () => {
       const trigger = event.relatedTarget;
       if (!trigger) return;
 
-      const full = trigger.getAttribute("data-full") || '';
-      const alt = trigger.getAttribute("data-alt") || '';
-      const id = trigger.getAttribute("data-id") || '';
+      const full = trigger.getAttribute("data-full") || "";
+      const alt = trigger.getAttribute("data-alt") || "";
+      const id = trigger.getAttribute("data-id") || "";
 
       const img = document.getElementById("modalImage");
       const link = document.getElementById("modalLink");
 
       img.src = full;
       img.alt = alt;
-      link.href = 'details.php?id=' + id;
+      link.href = "details.php?id=" + id;
     });
   }
 
   /* ------------------------ END MODAL ------------------------ */
 
-
   /* ------------------------ ADD SKILL PAGE ONLY ------------------------ */
 
   // Add a "required" class to labels of required fields (to show red asterisk in CSS)
   document.querySelectorAll("#addSkillForm .mb-3").forEach((group) => {
-    const requiredField = group.querySelector("input[required], select[required], textarea[required]");
+    const requiredField = group.querySelector(
+      "input[required], select[required], textarea[required]"
+    );
     const label = group.querySelector("label.form-label");
     if (requiredField && label) label.classList.add("required");
   });
@@ -91,82 +92,89 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------ END ADD SKILL PAGE ------------------------ */
 
   /* ------------------------ REGISTER PAGE ONLY ------------------------ */
-document.querySelectorAll("#registerForm .mb-3").forEach((group) => {
-  const requiredField = group.querySelector("input[required], select[required], textarea[required]");
-  const label = group.querySelector("label.form-label");
-  if (requiredField && label) label.classList.add("required");
-});
-
-const formRegister = document.getElementById("registerForm");
-const emailInput = document.getElementById("formEmail");
-const passwordInput = document.getElementById("formPassword");
-const matchInput = document.getElementById("formMatch");
-const errorRegister = document.getElementById("errorRegister"); // main error message box
-
-if (formRegister && errorRegister) {
-  // Email regex
-  const emailRegex = "/^[\w._%+-]+@[\w.-]+\.[A-Za-z]{2,6}$/";
-  const emailMessage = "Please enter a valid email address.";
-  const passwordMessage = "Passwords must match.";
-
-  // Generic helpers that accept a specific input
-  const showError = (inputEl, msg) => {
-    errorRegister.textContent = msg;
-    errorRegister.classList.remove("d-none");
-    errorRegister.classList.add("show");
-    inputEl.setAttribute("aria-invalid", "true");
-    inputEl.setAttribute("aria-describedby", "errorRegister");
-  };
-
-  const hideError = (inputEl) => {
-    errorRegister.classList.remove("show");
-    errorRegister.classList.add("d-none");
-    inputEl.removeAttribute("aria-invalid");
-    inputEl.removeAttribute("aria-describedby");
-  };
-
-  // Email validation
-  let emailIsValid = false;
-  emailInput.addEventListener("input", () => {
-    if (!emailRegex.test(emailInput.value.trim())) {
-      emailIsValid = false;
-      showError(emailInput, emailMessage);
-    } else {
-      emailIsValid = true;
-      hideError(emailInput);
-    }
+  document.querySelectorAll("#registerForm .mb-3").forEach((group) => {
+    const requiredField = group.querySelector(
+      "input[required], select[required], textarea[required]"
+    );
+    const label = group.querySelector("label.form-label");
+    if (requiredField && label) label.classList.add("required");
   });
 
-  // Password match validation
-  let passwordsMatch = false;
-  const checkPasswords = () => {
-    if (passwordInput.value !== matchInput.value) {
-      passwordsMatch = false;
-      showError(matchInput, passwordMessage);
-    } else {
-      passwordsMatch = true;
-      hideError(matchInput);
-    }
-  };
-  passwordInput.addEventListener("input", checkPasswords);
-  matchInput.addEventListener("input", checkPasswords);
+  const formRegister = document.getElementById("registerForm");
+  const emailInput = document.getElementById("formEmail");
+  const passwordInput = document.getElementById("formPassword");
+  const matchInput = document.getElementById("formMatch");
+  const errorEmail = document.getElementById("errorEmail");
+  const errorPassword = document.getElementById("errorPassword");
 
-  // Validate again on submit
-  formRegister.addEventListener("submit", (e) => {
-    if (!emailIsValid) {
-      e.preventDefault();
-      showError(emailInput, emailMessage);
-    } else if (!passwordsMatch) {
-      e.preventDefault();
-      showError(matchInput, passwordMessage);
-    } else {
-      hideError(emailInput);
-      hideError(matchInput);
+  if (formRegister && emailInput && passwordInput && matchInput && errorEmail && errorPassword) {
+    // Email regex
+    const emailRegex = /^[w._%+-]+@[w.-]+.[A-Za-z]{2,6}$/;
+    const emailMessage = "Please enter a valid email address.";
+    const passwordMessage = "Passwords must match."; 
+
+    // Generic helpers that accept a specific input
+    const showError = (inputEl, errorEl, msg) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove("d-none");
+      errorEl.classList.add("show");
+      inputEl.setAttribute("aria-invalid", "true");
+      inputEl.setAttribute("aria-describedby", "errorEl");
+    };
+
+    const hideError = (inputEl) => {
+      errorEl.classList.remove("show");
+      errorEl.classList.add("d-none");
+      inputEl.removeAttribute("aria-invalid");
+      inputEl.removeAttribute("aria-describedby");
+    };
+
+    // Email validation
+    let emailIsValid = false;
+    const validateEmail = () => {
+      const value = emailInput.value.trim();
+      if (!emailRegex.test(value)) {
+        emailIsValid = false;
+        showError(emailInput, errorEmail, emailMessage);
+      } else {
+        emailIsValid = true;
+        hideError(emailInput, errorEmail);
+      }
     }
-  });
+    emailInput.addEventListener("input", validateEmail);
+
+    // Password match validation
+    let passwordsMatch = false;
+    const validatePasswords = () => {
+      if (passwordInput.value !== matchInput.value) {
+        passwordsMatch = false;
+        showError(matchInput, errorPassword, passwordMessage);
+      } else {
+        passwordsMatch = true;
+        hideError(matchInput, errorPassword);
+      }
+    };
+    passwordInput.addEventListener("input", validatePasswords);
+    matchInput.addEventListener("input", validatePasswords);
+
+    // Validate again on submit
+    formRegister.addEventListener("submit", (e) => {
+      validateEmail();
+      validatePasswords();
+
+      if (!emailIsValid) {
+        e.preventDefault();
+        showError(emailInput, errorEmail, emailMessage);
+        return;
+      }
+      if (!passwordsMatch) {
+        e.preventDefault();
+        showError(matchInput, errorPassword, passwordMessage);
+        return;
+      } 
+        hideError(emailInput, errorEmail);
+        hideError(matchInput, errorPassword);
+    });
   }
-    /* ------------------------ END REGISTER PAGE ------------------------ */
-
-
-
+  /* ------------------------ END REGISTER PAGE ------------------------ */
 });
