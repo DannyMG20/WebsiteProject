@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (formRegister && emailInput && passwordInput && matchInput && errorEmail && errorPassword) {
     // Email regex
-    const emailRegex = /^[w._%+-]+@[w.-]+.[A-Za-z]{2,6}$/;
+    const emailRegex = /^[\w.%+-]+@(?:[\w-]+\.)+[A-Za-z]{2,6}$/i;
     const emailMessage = "Please enter a valid email address.";
     const passwordMessage = "Passwords must match."; 
 
@@ -119,10 +119,10 @@ document.addEventListener("DOMContentLoaded", () => {
       errorEl.classList.remove("d-none");
       errorEl.classList.add("show");
       inputEl.setAttribute("aria-invalid", "true");
-      inputEl.setAttribute("aria-describedby", "errorEl");
+      inputEl.setAttribute("aria-describedby", "errorEl.id");
     };
 
-    const hideError = (inputEl) => {
+    const hideError = (inputEl, errorEl) => {
       errorEl.classList.remove("show");
       errorEl.classList.add("d-none");
       inputEl.removeAttribute("aria-invalid");
