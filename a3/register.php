@@ -1,9 +1,9 @@
 <?php 
 //add.php
 $page_title = "Register";
-include("includes/header.inc");
-include("includes/nav.inc");
-include("includes/db_connect.inc"); 
+require_once 'includes/header.inc';
+require_once 'includes/nav.inc';
+require_once 'includes/db_connect.inc';
 ?>
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
@@ -33,7 +33,7 @@ include("includes/db_connect.inc");
                     <textarea class="form-control" id="formBio" name="bio" rows="5" placeholder="Enter bio" required></textarea>
                 </div>
                 <button type="submit" name="submit" value="Insert" class="btn btn-ss">Register</button>
-                <div class="mt-3 text-center>
+                <div class="mt-3 text-center">
                 <?php
                 require_once 'includes/flash.inc';
                 flash_show();
@@ -44,4 +44,4 @@ include("includes/db_connect.inc");
         </div>
     </main>
     <script src="assets/js/scripts.js"></script>
-<?php include("includes/footer.inc"); ?>
+<?php require_once 'includes/footer.inc'; ?>
