@@ -1,16 +1,16 @@
 <?php 
 //details.php
 $page_title = "Details";
-include("includes/header.inc");
-include("includes/nav.inc"); 
-include("includes/db_connect.inc");
+require_once 'includes/header.inc';
+require_once 'includes/nav.inc'; 
+require_once 'includes/db_connect.inc';
 
 // Get skill ID from query parameter
 $skill_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 if ($skill_id <= 0) {
     http_response_code(400);
-  echo '<main class="container py-5"><div class="alert alert-danger">Invalid skill ID.</div></main>';
-    include("includes/footer.inc");
+    echo '<main class="container py-5"><div class="alert alert-danger">Invalid skill ID.</div></main>';
+    require_once 'includes/footer.inc';
     exit;
 }
 // Fetch skill details from database
@@ -18,8 +18,8 @@ $sql = "SELECT skill_id, title, description, category, image_path, rate_per_hr, 
 $stmt = mysqli_prepare($conn, $sql);
 if(!$stmt) {
     http_response_code(500);
-  echo '<main class="container py-5"><div class="alert alert-danger">Database error.</div></main>';
-    include("includes/footer.inc");
+    echo '<main class="container py-5"><div class="alert alert-danger">Database error.</div></main>';
+    require_once 'includes/footer.inc';
     exit;
 } else {
     mysqli_stmt_bind_param($stmt, 'i', $skill_id);
@@ -33,7 +33,7 @@ if(!$stmt) {
     if (!$skill) {
         http_response_code(404);
     echo '<main class="container py-5"><div class="alert alert-danger">Skill not found.</div></main>';
-        include("includes/footer.inc");
+        require_once 'includes/footer.inc';
         exit;
     }
 }
@@ -79,4 +79,4 @@ $rate = number_format((float)($skill['rate_per_hr'] ?? 0), 2);
     </div>
     </main>
     <script src="assets/js/scripts.js"></script>
-<?php include("includes/footer.inc"); ?>
+<?php require_once 'includes/footer.inc'; ?>

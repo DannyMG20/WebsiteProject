@@ -1,9 +1,9 @@
 <?php 
 //gallery.php
 $page_title = "Gallery";
-include("includes/header.inc"); 
-include("includes/nav.inc");
-include("includes/db_connect.inc");  
+require_once 'includes/header.inc'; 
+require_once 'includes/nav.inc';
+require_once 'includes/db_connect.inc';  
 // Fetch latest 8 skills from database
 $sql = ("SELECT skill_id, created_at, title, description, image_path FROM skills ORDER BY created_at DESC LIMIT 8");
 $stmt = mysqli_prepare($conn, $sql);
@@ -65,4 +65,4 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
   </div>
 </main>
 <script src="assets/js/scripts.js"></script>
-<?php include("includes/footer.inc"); ?>
+<?php require_once 'includes/footer.inc'; ?>

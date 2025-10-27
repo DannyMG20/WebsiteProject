@@ -1,9 +1,9 @@
 <?php 
 //add.php
 $page_title = "Add New Skill";
-include("includes/header.inc");
-include("includes/nav.inc");
-include("includes/db_connect.inc"); 
+require_once 'includes/header.inc';
+require_once 'includes/nav.inc';
+require_once 'includes/db_connect.inc'; 
 ?>
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
@@ -53,4 +53,4 @@ include("includes/db_connect.inc");
         </div>
     </main>
     <script src="assets/js/scripts.js"></script>
-<?php include("includes/footer.inc"); ?>
+<?php require_once 'includes/footer.inc'; ?>

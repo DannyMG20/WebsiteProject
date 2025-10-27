@@ -1,8 +1,8 @@
 <?php 
 $page_title = "All Skills";
-include("includes/header.inc");
-include("includes/nav.inc"); 
-include("includes/db_connect.inc");
+require_once 'includes/header.inc';
+require_once 'includes/nav.inc'; 
+require_once 'includes/db_connect.inc';
 
 //Fetch all skills from database, ordered in descending order using id
 $sql = "SELECT skill_id, title, category, rate_per_hr, level, created_at FROM skills ORDER BY created_at DESC";
@@ -14,9 +14,9 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
     while ($row = mysqli_fetch_assoc($result)) {
         $rows[] = $row;
     }
-     mysqli_free_result($result);
+    mysqli_free_result($result);
     }
-mysqli_stmt_close($stmt);
+    mysqli_stmt_close($stmt);
 }
 ?>
 
@@ -60,4 +60,4 @@ mysqli_stmt_close($stmt);
             </div>
         </div>
     </main>
-<?php include("includes/footer.inc"); ?>
+<?php require_once 'includes/footer.inc'; ?>

@@ -1,9 +1,9 @@
 <?php 
 //index.php
 $page_title = "Home";
-include("includes/header.inc");
-include("includes/nav.inc");
-include("includes/db_connect.inc");
+require_once 'includes/header.inc';
+require_once 'includes/nav.inc';
+require_once 'includes/db_connect.inc';
 // Fetch latest 4 skills from database 
 $sql = "SELECT skill_id, title, description, image_path, rate_per_hr, created_at FROM skills ORDER BY created_at DESC LIMIT 4";
 $stmt = mysqli_prepare($conn, $sql);
@@ -96,4 +96,4 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
             </div>
         </div>
     </main>
-<?php include("includes/footer.inc"); ?>
+<?php require_once 'includes/footer.inc'; ?>
