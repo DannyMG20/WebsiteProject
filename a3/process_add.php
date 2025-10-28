@@ -4,8 +4,8 @@ require_once 'includes/flash.inc';
 require_once 'includes/db_connect.inc';
 
 
-if (!isset($_POST['submit'])) {
-  back_with('danger', 'Invalid form submission.');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  back_with('danger', 'Invalid form submission.', 'add.php');
 }
 
 $title = trim($_POST['title'] ?? '');
