@@ -1,6 +1,15 @@
 <?php
     //add.php
     $page_title = "Add New Skill";
+    require_once 'includes/flash.inc';
+    if (session_status() === PHP_SESSION_NONE) session_start();
+
+    //if not logged in, this will remember where they wanted to go, then redirect to login.php
+    if (empty($_SESSION['user_id'])) {
+        $_SESSION['return_to'] = $_SERVER['REQUEST_URI'];
+        back_with('danger', 'Please log in to add a skill.', 'login.php');
+    }
+
     require_once 'includes/header.inc';
     require_once 'includes/nav.inc';
     require_once 'includes/db_connect.inc';
@@ -43,10 +52,7 @@
                     </div>
                     <button type="submit" name="submit" value="Insert" class="btn btn-ss">Submit</button>
                     <div class="mt-3 text-center">
-                    <?php
-                        require_once 'includes/flash.inc';
-                        flash_show();
-                    ?>
+                    <?php flash_show(); ?>
                     </div>
                 </form>
             </div>
