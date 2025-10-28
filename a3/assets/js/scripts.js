@@ -19,8 +19,24 @@ document.addEventListener("DOMContentLoaded", () => {
       link.href = "details.php?id=" + id;
     });
   }
-
   /* ------------------------ END MODAL ------------------------ */
+  /* ------------------------ GALLERY CATEGORY ------------------------ */
+  const select = document.getElementById("categoryFilter");
+  if (select) {
+    const tiles = Array.from(document.querySelectorAll(".gallery-tile"));
+
+    const applyFilter = () => {
+      const val = (select.value || "").toLowerCase().trim();
+      tiles.forEach((tile) => {
+        const cat = (tile.dataset.category || "").toLowerCase().trim();
+        tile.style.display = !val || cat === val ? "" : "none";
+      });
+    };
+    applyFilter();
+    select.addEventListener("change", applyFilter);
+  }
+
+  /* ------------------------ END GALLERY CATEGORY ------------------------ */
 
   /* ------------------------ ADD SKILL PAGE ONLY ------------------------ */
 
@@ -107,11 +123,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const errorEmail = document.getElementById("errorEmail");
   const errorPassword = document.getElementById("errorPassword");
 
-  if (formRegister && emailInput && passwordInput && matchInput && errorEmail && errorPassword) {
+  if (
+    formRegister &&
+    emailInput &&
+    passwordInput &&
+    matchInput &&
+    errorEmail &&
+    errorPassword
+  ) {
     // Email regex
     const emailRegex = /^[\w.%+-]+@(?:[\w-]+\.)+[A-Za-z]{2,6}$/i;
     const emailMessage = "Please enter a valid email address.";
-    const passwordMessage = "Passwords must match."; 
+    const passwordMessage = "Passwords must match.";
 
     // Generic helpers that accept a specific input
     const showError = (inputEl, errorEl, msg) => {
@@ -120,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       errorEl.classList.add("show");
       inputEl.classList.add("is-invalid");
       inputEl.setAttribute("aria-invalid", "true");
-      inputEl.setAttribute("aria-describedby", "errorEl.id");
+      inputEl.setAttribute("aria-describedby", errorEl.id);
     };
 
     const hideError = (inputEl, errorEl) => {
@@ -134,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Email validation
     let emailIsValid = false;
     const validateEmail = () => {
-      const value = emailInput.value.trim(); 
+      const value = emailInput.value.trim();
       if (!emailRegex.test(value)) {
         emailIsValid = false;
         showError(emailInput, errorEmail, emailMessage);
@@ -142,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         emailIsValid = true;
         hideError(emailInput, errorEmail);
       }
-    }
+    };
     emailInput.addEventListener("input", validateEmail);
 
     // Password match validation
@@ -173,9 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         showError(matchInput, errorPassword, passwordMessage);
         return;
-      } 
-        hideError(emailInput, errorEmail);
-        hideError(matchInput, errorPassword);
+      }
+      hideError(emailInput, errorEmail);
+      hideError(matchInput, errorPassword);
     });
   }
   /* ------------------------ END REGISTER PAGE ------------------------ */
