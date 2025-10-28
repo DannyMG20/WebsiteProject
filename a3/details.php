@@ -1,6 +1,7 @@
 <?php
     //details.php
     $page_title = "Details";
+    require_once 'includes/flash.inc';
     require_once 'includes/header.inc';
     require_once 'includes/nav.inc';
     require_once 'includes/db_connect.inc';
@@ -124,6 +125,9 @@
                 <?php else: ?>
                 <p class="text-muted">No instructor yet.</p>
                 <?php endif; ?>
+                <?php 
+                flash_show();
+                ?>
             </div>
         </div>
     </main>
