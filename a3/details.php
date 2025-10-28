@@ -49,6 +49,8 @@
     $owner_id   = (int)($skill['user_id'] ?? 0);
     $owner_name = htmlspecialchars($skill['username'] ?? '', ENT_QUOTES, 'UTF-8');
     $owner_bio  = htmlspecialchars($skill['bio'] ?? '', ENT_QUOTES, 'UTF-8');
+
+    $isOwner = !empty($_SESSION['user_id']) && (int)$_SESSION['user_id'] === $owner_id;
 ?>
     <main class="container-fluid d-flex flex-column pb-5 details">
         <div class="row justify-content-center">
@@ -84,9 +86,36 @@
                 <?php else: ?>
                     <p class="text-muted mb-3">No bio provided.</p>
                 <?php endif; ?>
-                <a class="btn btn-ss" href="instructor.php?id=<?= $owner_id ?>">View Instructor</a>
+                <div class="d-flex align-items-center gap-2 mt-3 flex-wrap">
+                <a class="btn" href="instructor.php?id=<?= $owner_id ?>">View Instructor</a>
+                <!-- check if they are the owner to display extra buttons -->
+                <?php if ($isOwner) ?>
+                    <a href="edit.php?id=<?= $skill_id ?>" class="btn btn-edit">Edit Skill</a>
+                    <!-- delete trigger -->
+                    <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete Skill</button>
+                    <!-- Delete confirmation modal -->
+                    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to permanently delete <strong><?= htmlspecialchars($title_raw, ENT_QUOTES, 'UTF-8') ?></strong>?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                                    <form action="delete.php" method="post" class="m-0">
+                                        <input type="hidden" name="skill_id" value="<?= (int)$skill_id ?>">
+                                        <button type="submit" class="btn btn-delete">Yes, Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 <?php else: ?>
-                    <p class="text-muted">Instructor info not available.</p>
+                    <p class="text-muted">No instructor yet.</p>
                 <?php endif; ?>
             </div>
         </div>
