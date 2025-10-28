@@ -1,6 +1,9 @@
     <footer>
         <div class="container-fluid">
             <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-10 text-start"> 
+                    <?= htmlspecialchars($_SESSION['username'] ?? '') ?>
+                </div>
                 <div class="col-12 col-md-10 col-lg-10 text-end">
                     &copy;2025 Danial Gibson &mdash; SkillSwap. All rights reserved.
                 </div>
