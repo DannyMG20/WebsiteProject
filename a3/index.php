@@ -1,6 +1,7 @@
 <?php 
 //index.php
 $page_title = "Home";
+$show_flash_in_header = true;
 require_once 'includes/header.inc';
 require_once 'includes/nav.inc';
 require_once 'includes/db_connect.inc';
@@ -20,7 +21,6 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
     mysqli_stmt_close($stmt);
 }
 ?>
-
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
