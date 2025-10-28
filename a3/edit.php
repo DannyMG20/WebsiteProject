@@ -23,9 +23,9 @@
         exit;
     }
     // Fetch skill details and instructor from database
-    $sql  = "SELECT skill_id, title, description, category, image_path, rate_per_hr, level FROM skills WHERE skill_id = ?";
+    $sql  = "SELECT skill_id, title, description, category, image_path, rate_per_hr, level, user_id FROM skills WHERE skill_id = ?";
     $stmt = mysqli_prepare($conn, $sql);
-    if (! $stmt) {
+    if (!$stmt) {
         http_response_code(500);
         echo '<main class="container py-5"><div class="alert alert-danger">Database error.</div></main>';
         require_once 'includes/footer.inc';
@@ -47,6 +47,12 @@
         exit;
     }
 
+
+    $owner_id = (int)$skill['user_id'];
+    if ($owner_id !== (int)$skill['user_id']) {
+        back_with('danger', 'You do not have permission to edit this skill.', 'index.php');
+    }
+
     // Prepare data for display
     // Raw values from database
     $img_raw   = $skill['image_path'] ?? '';
@@ -65,6 +71,8 @@
             <div class="col-12 col-md-10 col-lg-10">
                 <h1>Edit Skill</h1>
                 <form id="editSkillForm" method="post" action="process_edit.php" enctype="multipart/form-data">
+                    <!-- hidden skill id field to update the correct record -->
+                    <input type="hidden" name="skill_id" value="<?= $skill_id ?>">
                     <div class="mb-3">
                         <label for="formTitle" class="form-label">Title</label>
                         <input type="text" class="form-control" id="formTitle" name="title" placeholder="<?= $title_raw ?>" >
