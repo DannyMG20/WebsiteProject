@@ -75,8 +75,8 @@
                     </div>
                 </div>
                 <p class="mt-3"><?php echo $desc ?></p>
-                <p><span>Category:</span>                                                                                                                                                                     <?php echo $cat ?></p>
-                <p><span>Level:</span>                                                                                                                                                         <?php echo $level ?></p>
+                <p><span>Category:</span><?php echo $cat ?></p>
+                <p><span>Level:</span><?php echo $level ?></p>
                 <p><span>Rate:</span> $<?php echo $rate ?></p>
         </div>
     </div>
