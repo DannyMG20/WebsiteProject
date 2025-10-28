@@ -1,5 +1,5 @@
 <?php 
-//add.php
+//register.php
 $page_title = "Register";
 require_once 'includes/header.inc';
 require_once 'includes/nav.inc';
