@@ -39,7 +39,7 @@
                     </ul>
                     <form class="d-flex" method="get" action="search.php">        
                         <div class="input-group ms-3">
-                            <button class="btn btn-light d-flex align-items-center justify-content-center" type="submit" aria-label="Search">
+                            <button class="btn btn-nav d-flex align-items-center justify-content-center" type="submit" aria-label="Search">
                                 <span class="material-icons">search</span>
                             </button>
                             <input class="form-control" type="text" name="q" placeholder="Search skills...">
