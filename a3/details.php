@@ -20,14 +20,17 @@
         echo '<main class="container py-5"><div class="alert alert-danger">Database error.</div></main>';
         require_once 'includes/footer.inc';
         exit;
-    } 
+    }
     mysqli_stmt_bind_param($stmt, 'i', $skill_id);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
     $skill  = $result ? mysqli_fetch_assoc($result) : null;
-    if ($result) mysqli_free_result($result);
+    if ($result) {
+        mysqli_free_result($result);
+    }
+
     mysqli_stmt_close($stmt);
-    if (!$skill) {
+    if (! $skill) {
         http_response_code(404);
         echo '<main class="container py-5"><div class="alert alert-danger">Skill not found.</div></main>';
         require_once 'includes/footer.inc';
@@ -46,11 +49,11 @@
     $level = htmlspecialchars($skill['level'] ?? '', ENT_QUOTES, 'UTF-8');
     $rate  = number_format((float) ($skill['rate_per_hr'] ?? 0), 2);
     //Instructor info (can be null)
-    $owner_id   = (int)($skill['user_id'] ?? 0);
+    $owner_id   = (int) ($skill['user_id'] ?? 0);
     $owner_name = htmlspecialchars($skill['username'] ?? '', ENT_QUOTES, 'UTF-8');
     $owner_bio  = htmlspecialchars($skill['bio'] ?? '', ENT_QUOTES, 'UTF-8');
 
-    $isOwner = !empty($_SESSION['user_id']) && (int)$_SESSION['user_id'] === $owner_id;
+    $isOwner = ! empty($_SESSION['user_id']) && (int) $_SESSION['user_id'] === $owner_id;
 ?>
     <main class="container-fluid d-flex flex-column pb-5 details">
         <div class="row justify-content-center">
@@ -80,42 +83,46 @@
                 <hr class="my-4">
                 <!-- Instructor block -->
                 <?php if ($owner_id > 0): ?>
-                    <p><span>Instructor: </span><?= $owner_name ?></p>
+                <p><span>Instructor: </span><?php echo $owner_name ?></p>
                 <?php if ($owner_bio !== ''): ?>
-                    <p class="mb-3"><?= nl2br($owner_bio) ?></p>
+                    <p class="mb-3"><?php echo nl2br($owner_bio) ?></p>
                 <?php else: ?>
                     <p class="text-muted mb-3">No bio provided.</p>
                 <?php endif; ?>
                 <div class="d-flex align-items-center gap-2 mt-3 flex-wrap">
-                <a class="btn" href="instructor.php?id=<?= $owner_id ?>">View Instructor</a>
-                <!-- check if they are the owner to display extra buttons -->
-                <?php if ($isOwner) ?>
-                    <a href="edit.php?id=<?= $skill_id ?>" class="btn btn-edit">Edit Skill</a>
+                    <a class="btn" href="instructor.php?id=<?php echo $owner_id ?>">View Instructor</a>
+                    <?php if ($isOwner): ?>
+                    <a href="edit.php?id=<?php echo $skill_id ?>" class="btn btn-edit">Edit Skill</a>
                     <!-- delete trigger -->
-                    <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete Skill</button>
+                    <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        Delete Skill
+                    </button>
                     <!-- Delete confirmation modal -->
                     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    Are you sure you want to permanently delete <strong><?= htmlspecialchars($title_raw, ENT_QUOTES, 'UTF-8') ?></strong>?
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Cancel</button>
-                                    <form action="delete.php" method="post" class="m-0">
-                                        <input type="hidden" name="skill_id" value="<?= (int)$skill_id ?>">
-                                        <button type="submit" class="btn btn-delete">Yes, Delete</button>
-                                    </form>
-                                </div>
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                            Are you sure you want to permanently delete
+                            <strong><?php echo htmlspecialchars($title_raw, ENT_QUOTES, 'UTF-8') ?></strong>?
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                            <form action="delete.php" method="post" class="m-0">
+                                <input type="hidden" name="skill_id" value="<?php echo (int) $skill_id ?>">
+                                <button type="submit" class="btn btn-delete">Yes, Delete</button>
+                            </form>
                             </div>
                         </div>
+                        </div>
                     </div>
+                    <?php endif; ?>
+                </div>
                 <?php else: ?>
-                    <p class="text-muted">No instructor yet.</p>
+                <p class="text-muted">No instructor yet.</p>
                 <?php endif; ?>
             </div>
         </div>
