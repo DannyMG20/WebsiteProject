@@ -55,7 +55,8 @@ $desc  = ($desc_in !== '') ? $desc_in : $skill['description'];
 $cat   = ($cat_in !== '') ? $cat_in : $skill['category'];
 
 //allow blank rate to keep old or else numeric >= 0
-if ($raate_in === '' || ! is_numeric($rate_in)) {
+$rate_raw = $_POST['rate_per_hr'] ?? '';
+if ($rate_raw === '' || ! is_numeric($rate_raw)) {
     $rate = (float) $skill['rate_per_hr'];
 } else {
     $rate = max(0, (float) $rate_in);
@@ -116,13 +117,13 @@ if ($upload_new) {
     if (! $up = mysqli_prepare($conn, $sql)) {
         back_with('danger', 'Database error: prepare update failed.', "details.php?id={$skill_id}");
     }
-    mysqli_stmt_bind_param($up, 'sssds sii', $title, $desc, $cat, $rate, $level, $new_public_path, $skill_id, $_SESSION['user_id']);
+    mysqli_stmt_bind_param($up, 'sssdssii', $title, $desc, $cat, $rate, $level, $new_public_path, $skill_id, $_SESSION['user_id']);
 } else {
     $sql = "UPDATE skills SET title = ?, description = ?, category = ?, rate_per_hr = ?, level = ? WHERE skill_id = ? AND user_id = ? LIMIT 1";
     if (! $up = mysqli_prepare($conn, $sql)) {
         back_with('danger', 'Database error: prepare update failed.', "details.php?id={$skill_id}");
     }
-    mysqli_stmt_bind_param($up, 'sssds ii', $title, $desc, $cat, $rate, $level, $skill_id, $_SESSION['user_id']);
+    mysqli_stmt_bind_param($up, 'sssdsii', $title, $desc, $cat, $rate, $level, $skill_id, $_SESSION['user_id']);
 }
 
 if (! mysqli_stmt_execute($up)) {
