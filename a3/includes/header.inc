@@ -36,12 +36,3 @@
 </head>
 
 <body>
-  <?php if (! empty($_SESSION['flash']) && ($show_flash_in_header ?? false)): ?>
-  <?php $f = $_SESSION['flash'];unset($_SESSION['flash']); ?>
-  <div class="container mt-3">
-    <div class="alert alert-<?php echo htmlspecialchars($f['type'] ?? 'info') ?>  alert-dismissible fade show" role="alert">
-      <?php echo htmlspecialchars($f['message'] ?? '') ?>
-      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-  </div>
-  <?php endif; ?>
