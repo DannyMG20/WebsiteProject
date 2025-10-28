@@ -34,13 +34,16 @@ if (!in_array($ext, $allowed)) {
   back_with('danger', 'Invalid file type. Allowed types: JPG, PNG, GIF, WEBP.');
 }
 
-$sql = "INSERT INTO skills (title, description, category, rate_per_hr, level) VALUES (?, ?, ?, ?, ?)";
+$owner_id = (int)($_SESSION['user_id'] ?? 0);
+if ($owner_id <= 0) back_with('danger', 'Please login to add a skill.', 'login.php');
+
+$sql = "INSERT INTO skills (user_id, title, description, category, rate_per_hr, level) VALUES (?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);
 if (!$stmt) {
   back_with('danger', 'Database error');
 }
 
-mysqli_stmt_bind_param($stmt, 'sssds', $title, $description, $category, $rate_per_hr, $level);
+mysqli_stmt_bind_param($stmt, 'isssds', $owner_id, $title, $description, $category, $rate_per_hr, $level);
 if (!mysqli_stmt_execute($stmt)) {
   mysqli_stmt_close($stmt);
   back_with('danger', 'Error inserting skill.');
