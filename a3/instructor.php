@@ -47,21 +47,19 @@
                             <?php foreach ($skills as $s):
                                 $sid   = (int)$s['skill_id'];
                                 $title = htmlspecialchars($s['title'] ?? '', ENT_QUOTES, 'UTF-8');
-                                $desc  = htmlspecialchars($s['description'] ?? '', ENT_QUOTES, 'UTF-8');
                                 $rate  = isset($s['rate_per_hr']) ? number_format((float)$s['rate_per_hr'], 2) : '0.00';
                                 $img   = htmlspecialchars($s['image_path'] ?? '', ENT_QUOTES, 'UTF-8');
                             ?>
-                            <div class="col-12 col-sm-6 col-lg-3">
-                                <div class="card h-100">
-                                    <?php if ($img): ?><img src="<?= $img ?>" class="card-img-top object-fit-cover" alt="<?= $title ?>"><?php endif; ?>
-                                    <div class="card-body d-flex flex-column">
-                                        <h5 class="card-title mb-2"><?= $title ?></h5>
-                                        <p class="card-text text-muted"><?= $desc ?></p>
-                                        <p class="text-muted mb-3">Rate: $<?= $rate ?>/hr</p>
-                                        <a class="btn btn-ss mt-auto" href="details.php?id=<?= $sid ?>">View</a>
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <div class="card h-100">
+                                        <?php if ($img): ?><img src="<?= $img ?>" class="card-img-top object-fit-cover" alt="<?= $title ?>"><?php endif; ?>
+                                        <div class="card-body d-flex flex-column">
+                                            <h5 class="card-title mb-2"><?= $title ?></h5>
+                                            <p class="text-muted mb-3">Rate: $<?= $rate ?>/hr</p>
+                                            <a class="btn btn-ss mt-auto align-self-start" href="details.php?id=<?= $sid ?>">View</a>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
                             <?php endforeach; ?>
                         </div>
                     <?php endif ?>
