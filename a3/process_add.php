@@ -2,7 +2,11 @@
 //process_add.php
 require_once 'includes/flash.inc';
 require_once 'includes/db_connect.inc';
+if (session_status() === PHP_SESSION_NONE) session_start();
 
+if (empty($_SESSION['user_id'])) {
+  back_with('danger', 'Please log in to add a skill.', 'login.php');
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   back_with('danger', 'Invalid form submission.', 'add.php');
