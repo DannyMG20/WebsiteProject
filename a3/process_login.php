@@ -36,9 +36,13 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+
 session_regenerate_id(true);
 $_SESSION['user_id']  = (int) $user['user_id'];
 $_SESSION['username'] = $user['username'];
 $_SESSION['email']    = $user['email'];
+// Redirect either from where user came from or to index.php
+$dest = $_SESSION['return_to'] ?? 'index.php';
+unset($_SESSION['return_to']);
 
-back_with('success', 'Welcome back, ' . htmlspecialchars($user['username']) . '!', 'index.php');
+back_with('success', 'Welcome back, ' . htmlspecialchars($user['username']) . '!', $dest);
