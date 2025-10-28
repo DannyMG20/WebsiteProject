@@ -1,149 +1,207 @@
-html, body {
-    height: 100%;
-    color: #6b5b95;
+html,
+body {
+  height: 100%;
+  color: #6b5b95;
 }
 
 header {
-    background-color: #cd4f07;
-    margin-bottom: 30px;
+  background-color: #cd4f07;
+  margin-bottom: 30px;
 }
 
 .navbar .nav-link {
-    color: #fff5f8;
+  color: #fff5f8;
 }
 
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-    color: #6b5b95 !important;
+  color: #6b5b95 !important;
 }
 
 body {
-    background-color: #fff5f8;
-    font-family: "Ysabeau SC", sans-serif;
-    font-weight: bold;
-    min-height: 100vh;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
+  background-color: #fff5f8;
+  font-family: "Ysabeau SC", sans-serif;
+  font-weight: bold;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-    flex: 1 0 auto;
+  flex: 1 0 auto;
 }
 
-h1, h3, h4, h5, h6 {
-    color: #cd4f07;
-    font-family: "Libre Baskerville", serif;
-    font-size: 50px;
+h1,
+h3,
+h4,
+h6 {
+  color: #cd4f07;
+  font-family: "Libre Baskerville", serif;
+  font-size: 50px;
 }
 
 h2 {
-    color: #cd4f07;
-    font-family: "Libre Baskerville", serif;
-    font-size: 40px;
+  color: #cd4f07;
+  font-family: "Libre Baskerville", serif;
+  font-size: 40px;
+}
+
+h5 {
+  color: #333333;
 }
 
 .logo {
-    width: 50px;
-    height: auto;
+  width: 50px;
+  height: auto;
 }
 
 .input-group .material-icons {
-    color: #333333;
-    opacity: 0.7;
+  color: #333333;
+  opacity: 0.7;
 }
 
 .input-group .form-control::placeholder {
-    color: #333333;
-    opacity: 0.7;
+  color: #333333;
+  opacity: 0.7;
 }
 
-.skills .btn,
-.btn-ss {
-    background-color: #cd4f07;
-    color: #fff5f8;
-    font-weight: bold;
-    border-radius: 20px;
-    padding: 10px 20px;
+.btn {
+  background-color: #cd4f07;
+  color: #fff5f8;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 20px;
 }
 
+.btn:hover {
+  background-color: #b84406;
+  color: #fff5f8;
+}
 
+.btn-nav {
+  background-color: #ffffff;
+  border-radius: 5px;
+}
+.btn-nav:hover {
+  background-color: #d6d6d6;
+  border-radius: 5px;
+}
+
+.btn-edit {
+  background-color: #ffc107;
+  color: #333333;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+
+.btn-edit:hover {
+  background-color: #d3a008;
+  color: #333333;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: #fff5f8;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+
+.btn-delete:hover {
+  background-color: #9e2833;
+  color: #fff5f8;
+}
+
+.modal-footer .btn-cancel {
+  background-color: #868686;
+  color: #fff5f8;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+
+.modal-footer .btn-cancel:hover {
+  background-color: #636363;
+  color: #fff5f8;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
 
 /* Carousel styles */
 /* fixed size for each slide */
 #skills-carousel .carousel-item {
-    height: 450px;
+  height: 450px;
 }
 #skills-carousel .carousel-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image covers the entire area */
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the entire area */
+  display: block;
 }
 /* Carousel caption styles */
 #skills-carousel .carousel-caption {
-    bottom: 20px;
-    top: auto;
-    left: 0;
-    right: 0;
-    text-align: center;
+  bottom: 20px;
+  top: auto;
+  left: 0;
+  right: 0;
+  text-align: center;
 }
 
 #skills-carousel .carousel-caption p {
-    background-color: rgba(51, 51, 51, 0.7);
-    color: #fff5f8;
-    padding: 14px 0;
-    border-radius: 8px;
-    font-weight: bold;
-    margin: 0 auto;
-    display: block;
-    width: 65%;
-    text-align: center;
-    
+  background-color: rgba(51, 51, 51, 0.7);
+  color: #fff5f8;
+  padding: 14px 0;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 0 auto;
+  display: block;
+  width: 65%;
+  text-align: center;
 }
 
 /* skills grid styles */
 .skills .card {
-    border: 0;
-    border-radius: 14px;
+  border: 0;
+  border-radius: 14px;
 }
 
 .skills .card-body {
-    background-color: #fff5f8;
-    padding: 20px;
+  background-color: #fff5f8;
+  padding: 20px;
 }
 
 .skills .card-title {
-    font-size: 20px;
-    color: #cd4f07;
+  font-size: 20px;
+  color: #cd4f07;
 }
 
 .skills .card-rate {
-    font-size: 16px;
+  font-size: 16px;
 }
-
 
 /* details page styles */
 .details span {
-    color: #cd4f07 !important;
+  color: #cd4f07 !important;
 }
 
 .details .details-thumb {
-    width: 25%;
-    object-fit: cover;
+  width: 25%;
+  object-fit: cover;
 }
-
 
 /* Table styles */
 table.table td,
 table.table th {
-    color: #000000;
+  color: #000000;
 }
 
 /* ensures only text in the first column under title is purple */
 .table tbody tr td:first-child a {
-  color: #6b5b95; 
-  text-decoration: none;        
+  color: #6b5b95;
+  text-decoration: none;
 }
 
 table tbody tr td:first-child a:hover {
@@ -157,7 +215,7 @@ table tbody tr td:first-child a:visited {
 
 /* gallery styles */
 .tile-caption {
-    color: #6b5b95;
+  color: #6b5b95;
   font-family: "Ysabeau SC", sans-serif;
   font-weight: 700;
   line-height: 1.2;
@@ -166,43 +224,38 @@ table tbody tr td:first-child a:visited {
 
 /* form styles */
 .form-control::placeholder {
-    opacity: 0.7;
+  opacity: 0.7;
 }
 
 /* Red asterisk for required labels */
 .form-label.required::after {
   content: " *";
-  color: #dc3545;          /* Bootstrap danger red */
+  color: #dc3545; /* Bootstrap danger red */
   font-weight: 700;
-  margin-left: .25rem;
+  margin-left: 0.25rem;
 }
-
-
 
 /* Footer styles */
 footer {
-    flex-shrink: 0;
-    background: linear-gradient(to right, #cd4f07, #f6978e);
-    color: #fff5f8;
-    text-align: center;
-    padding-top: 60px;
-    padding-bottom: 30px;
-    position: relative;
+  flex-shrink: 0;
+  background: linear-gradient(to right, #cd4f07, #f6978e);
+  color: #fff5f8;
+  text-align: center;
+  padding-top: 60px;
+  padding-bottom: 30px;
+  position: relative;
 }
 
 footer::before {
-    content: "";
-    width: 60px;
-    height: 4px;
-    background: #cd4f07;
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: #cd4f07;
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
 }
-
-
-
 
 /* 
 Color Palette:
