@@ -1,7 +1,6 @@
 <?php 
 //index.php
 $page_title = "Home";
-$show_flash_in_header = true;
 require_once 'includes/flash.inc';
 require_once 'includes/header.inc';
 require_once 'includes/nav.inc';
