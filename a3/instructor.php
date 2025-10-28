@@ -11,7 +11,7 @@
 
     //grab instructor
     $user = null;
-    if ($stmt = mysqli_prepare($conn, "SELECT user_id, username, bio FROM user WHERE user_id = ? LIMIT 1")) {
+    if ($stmt = mysqli_prepare($conn, "SELECT user_id, username, bio FROM users WHERE user_id = ? LIMIT 1")) {
         mysqli_stmt_bind_param($stmt, 'i', $instructor_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -22,11 +22,11 @@
 
     //grab skills for the instructor
     $skills = [];
-    if ($stmt = mysqli_prepare($conn, "SELECT skill_id, title, image_path, rate_per_hour, created_at FROM skills WHERE user_id = ? ORDER BY created_at DESC")) {
+    if ($stmt = mysqli_prepare($conn, "SELECT skill_id, title, image_path, rate_per_hr, created_at FROM skills WHERE user_id = ? ORDER BY created_at DESC")) {
         mysqli_stmt_bind_param($stmt, 'i', $instructor_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
-        while ($result && ($row = mysqli_fetch_assoc($res))) $skills[] = $row;
+        while ($result && ($row = mysqli_fetch_assoc($result))) $skills[] = $row;
         mysqli_stmt_close($stmt);
     }
 
