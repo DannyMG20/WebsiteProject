@@ -1,9 +1,9 @@
-<?php 
-//login.php
-$page_title = "Login";
-require_once 'includes/header.inc';
-require_once 'includes/nav.inc';
-require_once 'includes/db_connect.inc';
+<?php
+    //login.php
+    $page_title = "Login";
+    require_once 'includes/header.inc';
+    require_once 'includes/nav.inc';
+    require_once 'includes/db_connect.inc';
 ?>
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
@@ -22,8 +22,8 @@ require_once 'includes/db_connect.inc';
                 <button type="submit" name="submit" value="Insert" class="btn btn-ss">Login</button>
                 <div class="mt-3 text-center">
                 <?php
-                require_once 'includes/flash.inc';
-                flash_show();
+                    require_once 'includes/flash.inc';
+                    flash_show();
                 ?>
                 </div>
                 </form>

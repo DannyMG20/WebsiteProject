@@ -1,13 +1,15 @@
 <?php
-//check if local or production server for error reporting
-$server = $_SERVER['SERVER_NAME'] ?? 'localhost';
-if ($server === 'localhost') {
-  ini_set('display_errors', 1);
-  error_reporting(E_ALL);
-} else {
-  ini_set('display_errors', 0);
-}
-if (session_status() === PHP_SESSION_NONE) session_start();
+    //check if local or production server for error reporting
+    $server = $_SERVER['SERVER_NAME'] ?? 'localhost';
+    if ($server === 'localhost') {
+        ini_set('display_errors', 1);
+        error_reporting(E_ALL);
+    } else {
+        ini_set('display_errors', 0);
+    }
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 
 ?>
 
@@ -34,11 +36,11 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 </head>
 
 <body>
-  <?php if (!empty($_SESSION['flash']) && ($show_flash_in_header ?? false)): ?>
-  <?php $f = $_SESSION['flash']; unset($_SESSION['flash']); ?>
+  <?php if (! empty($_SESSION['flash']) && ($show_flash_in_header ?? false)): ?>
+  <?php $f = $_SESSION['flash'];unset($_SESSION['flash']); ?>
   <div class="container mt-3">
-    <div class="alert alert-<?= htmlspecialchars($f['type'] ?? 'info') ?>  alert-dismissible fade show" role="alert">
-      <?= htmlspecialchars($f['message'] ?? '') ?>
+    <div class="alert alert-<?php echo htmlspecialchars($f['type'] ?? 'info') ?>  alert-dismissible fade show" role="alert">
+      <?php echo htmlspecialchars($f['message'] ?? '') ?>
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
   </div>

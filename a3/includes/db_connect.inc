@@ -23,8 +23,7 @@ if (mysqli_connect_errno()) {
     exit;
 }
 // Ensure UTF8MB4
-if (!mysqli_set_charset($conn, 'utf8mb4')) {
+if (! mysqli_set_charset($conn, 'utf8mb4')) {
     echo 'Error loading character set utf8mb4: ' . mysqli_error($conn);
     exit;
 }
-?>
