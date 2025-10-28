@@ -5,7 +5,7 @@
     require_once 'includes/nav.inc';
     require_once 'includes/db_connect.inc';
     // Fetch latest 8 skills from database
-    $sql  = ("SELECT skill_id, created_at, title, description, category, image_path FROM skills ORDER BY created_at DESC LIMIT 8");
+    $sql  = ("SELECT skill_id, created_at, title, description, category, image_path FROM skills ORDER BY created_at DESC");
     $stmt = mysqli_prepare($conn, $sql);
     // Execute and fetch results
     $rows = [];
