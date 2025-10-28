@@ -6,7 +6,7 @@
 
     //if not logged in, this will remember where they wanted to go, then redirect to login.php
     if (empty($_SESSION['user_id'])) {
-        $_SESSION['return_to'] = $_SERVER['REQUEST_URI'];
+        $_SESSION['return_to'] = $_SERVER['REQUEST_URI'];            
         back_with('danger', 'Please log in to add a skill.', 'login.php');
     }
 
