@@ -15,6 +15,12 @@ function flash_show(): void
     if (! empty($_SESSION['flash'])) {
         $f = $_SESSION['flash'];
         unset($_SESSION['flash']);
-        echo '<div class="alert alert-' . htmlspecialchars($f['type']) . ' fade show" role="alert">' . htmlspecialchars($f['message']) . '</div>';
+        echo '
+        <div class="container mt-3">
+            <div class="alert alert-' . htmlspecialchars($f['type']) . ' alert-dismissible fade show d-flex justify-content-between align-items-center" role="alert">
+                <div>' . htmlspecialchars($f['message']) . '</div>
+                <button type="button" class="btn-close ms-2" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>';
     }
 }
