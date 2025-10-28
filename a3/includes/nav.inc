@@ -20,12 +20,21 @@
             </ul>
             <form class="d-flex">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link <?php echo ($page_title === 'Login' ? 'active' : '')?>" href="login.php">Login</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?php echo ($page_title === 'Register' ? 'active' : '')?>" href="register.php">Register</a>
-                    </li>
+                    <?php if (!empty($_SESSION['username'])): ?>
+                        <li class="nav-item">
+                            <span class="nav-link">Hello, <?= htmlspecialchars($_SESSION['username']) ?>!</span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="logout.php">Logout</a>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?= ($page_title === 'Login' ? 'active' : '') ?>" href="login.php">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?= ($page_title === 'Register' ? 'active' : '') ?>" href="register.php">Register</a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
                 <div class="input-group">
                     <button class="btn btn-light d-flex align-items-center justify-content-center" type="submit">
