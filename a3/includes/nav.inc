@@ -36,7 +36,7 @@
                         </li>
                     <?php endif; ?>
                 </ul>
-                <form class="d-flex" method="get" action="process_search.php">        
+                <form class="d-flex" method="get" action="search.php">        
                     <div class="input-group ms-3">
                         <button class="btn btn-nav d-flex align-items-center justify-content-center" type="submit" aria-label="Search">
                             <span class="material-icons">search</span>
