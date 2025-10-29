@@ -1,7 +1,7 @@
 <?php
     //gallery.php
     $page_title = "Gallery";
-    require_once 'icludes/flash.inc';
+    require_once 'includes/flash.inc';
     require_once 'includes/header.inc';
     require_once 'includes/nav.inc';
     require_once 'includes/db_connect.inc';
