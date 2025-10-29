@@ -2,8 +2,6 @@
     //edit.php
     $page_title = "Edit Skill";
     require_once 'includes/flash.inc';
-    if (session_status() === PHP_SESSION_NONE) session_start();
-
     //if not logged in, this will remember where they wanted to go, then redirect to login.php
     if (empty($_SESSION['user_id'])) {
         $_SESSION['return_to'] = $_SERVER['REQUEST_URI'];

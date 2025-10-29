@@ -6,8 +6,6 @@ require_once 'includes/nav.inc';
 require_once 'includes/db_connect.inc';
 require_once 'includes/flash.inc';
 
-if (session_status() === PHP_SESSION_NONE) session_start();
-
 //where user came from for redirect
 $back = $_SERVER['HTTP_REFERER'] ?? 'index.php';
 

@@ -32,11 +32,6 @@ if (! $user || ! password_verify($password, $user['password'])) {
 }
 
 // Successful login, change session ID
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-
 session_regenerate_id(true);
 $_SESSION['user_id']  = (int) $user['user_id'];
 $_SESSION['username'] = $user['username'];
