@@ -83,8 +83,8 @@ if ($count === 1) {
                         </div>
                     </div>
                     <?php endforeach; ?>
-                </div> <!-- /.row -->
-            </div> <!-- /.skills -->
+                </div>
+            </div>
         </div>
     </div>
 </main>
