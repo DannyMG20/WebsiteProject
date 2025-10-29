@@ -1,5 +1,6 @@
 <?php 
 $page_title = "All Skills";
+require_once 'includes/flash.inc';
 require_once 'includes/header.inc';
 require_once 'includes/nav.inc'; 
 require_once 'includes/db_connect.inc';
@@ -23,6 +24,7 @@ if ($stmt && mysqli_stmt_execute($stmt)) {
     <main class="container-fluid d-flex flex-column pb-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-10">
+                <?php flash_show(); ?>
                 <h1>All Skills</h1>
                 <!-- 2-column layout. Left - banner image, Right - table -->
                 <div class="row align-items-start g-4">

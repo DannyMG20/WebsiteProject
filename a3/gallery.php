@@ -1,6 +1,7 @@
 <?php
     //gallery.php
     $page_title = "Gallery";
+    require_once 'icludes/flash.inc';
     require_once 'includes/header.inc';
     require_once 'includes/nav.inc';
     require_once 'includes/db_connect.inc';
@@ -30,6 +31,7 @@
 <main class="container-fluid d-flex flex-column pb-5">
   <div class="row justify-content-center">
     <div class="col-12 col-md-10 col-lg-10">
+      <?php flash_show(); ?>
       <h1>Skill Gallery</h1>
       <p>Filter by category</p>
       <label for="categoryFilter" class="form-label visually-hidden">Category</label>
