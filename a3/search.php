@@ -57,9 +57,10 @@ if ($count === 1) {
 <main class="container-fluid d-flex flex-column pb-5 details">
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-10">
+            <?php flash_show(); ?>
             <h1>Search Results</h1>
             <p class="mb-3">
-                <?= htmlspecialchars($count, ENT_QUOTES, 'UTF-8') ?> skill<?= $count===1?'':'s' ?> found for: “<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>”
+                <?= htmlspecialchars($count, ENT_QUOTES, 'UTF-8') ?> skills found for: “<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>”
             </p>
 
             <div class="skills my-4">
