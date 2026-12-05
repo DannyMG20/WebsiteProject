@@ -15,9 +15,9 @@ Presented at RMIT's Future Technologies End of Year Exhibition, where it receive
 - SQL
 - Git and GitHub
 # Repository structure
-Folder	                Contents
-week01 to week10	      Weekly practical exercises
-a1, a2, a3	            Assessed assignments
+
+- `week01` to `week10`: weekly practical exercises
+- `a1`, `a2`, `a3`: assessed assignments
 
 # What I learned
 - Structuring a multi-page site with HTML and CSS
